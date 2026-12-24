@@ -350,7 +350,13 @@ final class Elysea_Seeder {
 		update_option( 'date_format', 'j F Y' );
 		update_option( 'default_comment_status', 'closed' );
 		update_option( 'default_ping_status', 'closed' );
-		$settings = (array) get_option( 'elysea_settings', array() );
+		// Tous les réglages, valeurs par défaut comprises : le filtre du formulaire vide les champs absents.
+		$settings = array();
+		foreach ( elysea_settings_fields() as $fields ) {
+			foreach ( array_keys( $fields ) as $name ) {
+				$settings[ $name ] = elysea_opt( $name );
+			}
+		}
 		foreach ( array( 'booking' => 'reservation', 'contact' => 'contact', 'prices' => 'tarifs', 'services' => 'services' ) as $name => $key ) {
 			if ( empty( $settings[ 'page_' . $name ] ) ) {
 				$settings[ 'page_' . $name ] = $fr[ $key ];
