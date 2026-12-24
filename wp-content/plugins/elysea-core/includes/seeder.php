@@ -16,6 +16,11 @@ final class Elysea_Seeder {
 	private array $images = array();
 	private array $langs  = array( 'fr' );
 
+	/** Les menus et le format des images dépendent du thème : il doit être actif avant la création. */
+	public static function problem(): string {
+		return 'elysea-premium' === get_template() ? '' : 'Activez d’abord le thème Élyséa Premium (Apparence › Thèmes), puis relancez.';
+	}
+
 	public function run(): string {
 		$this->data = require ELYSEA_DIR . 'seed/data.php';
 		if ( function_exists( 'PLL' ) && PLL() ) {
@@ -24,6 +29,8 @@ final class Elysea_Seeder {
 		foreach ( $this->langs as $lang ) {
 			$this->texts[ $lang ] = require ELYSEA_DIR . "seed/{$lang}.php";
 		}
+		// Avant toute création : les textes contiennent des liens vers les autres contenus.
+		$GLOBALS['wp_rewrite']->set_permalink_structure( '/%postname%/' );
 		$this->images();
 		$terms = $this->terms();
 		$this->create( $terms );
@@ -55,12 +62,15 @@ final class Elysea_Seeder {
 		$this->langs = array( 'fr', 'en', 'nl' );
 	}
 
+	/** Langue du contenu en cours de création. */
+	private string $lang = 'fr';
+
 	/** Image du plugin versée une seule fois dans la médiathèque. */
 	private function images(): void {
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
-		foreach ( $this->data['images'] as $key => $alt ) {
+		foreach ( $this->data['images'] as $key => $alts ) {
 			$found = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'meta_key' => '_elysea_seed', 'meta_value' => $key, 'fields' => 'ids', 'numberposts' => 1, 'lang' => '' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 			if ( $found ) {
 				$this->images[ $key ] = (int) $found[0];
@@ -72,12 +82,13 @@ final class Elysea_Seeder {
 			}
 			$temp = wp_tempnam( $key );
 			copy( $file, $temp );
-			$id = media_handle_sideload( array( 'name' => "$key.webp", 'tmp_name' => $temp ), 0, $alt );
+			$id = media_handle_sideload( array( 'name' => "$key.webp", 'tmp_name' => $temp ), 0, $alts[0] );
 			if ( is_wp_error( $id ) ) {
 				wp_delete_file( $temp );
 				continue;
 			}
-			update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+			update_post_meta( $id, '_wp_attachment_image_alt', $alts[0] );
+			update_post_meta( $id, '_elysea_alt', array_combine( array( 'fr', 'en', 'nl' ), $alts ) );
 			update_post_meta( $id, '_elysea_seed', $key );
 			$this->images[ $key ] = $id;
 		}
@@ -242,7 +253,7 @@ final class Elysea_Seeder {
 			$class ? ',"className":"' . $class . '"' : '',
 			$class ? ' ' . $class : '',
 			esc_url( (string) wp_get_attachment_image_url( $id, 'large' ) ),
-			esc_attr( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) )
+			esc_attr( elysea_image_alt( $id, $this->lang ) )
 		);
 	}
 
@@ -259,7 +270,7 @@ final class Elysea_Seeder {
 	private function cover( string $key, string $class, string $inner ): string {
 		$id  = $this->images[ $key ] ?? 0;
 		$url = $id ? (string) wp_get_attachment_image_url( $id, 'full' ) : '';
-		$alt = $id ? (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) : '';
+		$alt = $id ? elysea_image_alt( $id, $this->lang ) : '';
 		$img = $id ? array( 'url' => $url, 'id' => $id, 'alt' => $alt ) : array();
 		$att = wp_json_encode( $img + array( 'dimRatio' => 60, 'overlayColor' => 'noir', 'isUserOverlayColor' => true, 'align' => 'full', 'className' => $class . ' on-dark', 'textColor' => 'blanc' ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 		$tag = $id ? sprintf( '<img class="wp-block-cover__image-background wp-image-%d" alt="%s" src="%s" data-object-fit="cover"/>', $id, esc_attr( $alt ), esc_url( $url ) ) : '';
@@ -281,6 +292,7 @@ final class Elysea_Seeder {
 	}
 
 	private function home( array $t, string $lang ): string {
+		$this->lang = $lang;
 		$url   = fn( $key ) => (string) get_permalink( $this->ids[ $lang ][ $key ] );
 		$block = static fn( $name, $att = array() ) => "<!-- wp:elysea/$name " . ( $att ? wp_json_encode( $att, JSON_UNESCAPED_UNICODE ) . ' ' : '' ) . "/-->\n";
 
@@ -299,7 +311,7 @@ final class Elysea_Seeder {
 		$out   .= $this->section( $this->columns( array( $intro, $this->image( 'accueil', 'has-ecrin' ) ), '', 'center' ) );
 
 		$universes = array();
-		foreach ( array( array( 'visage', 'soins-visage', 'visage' ), array( 'epilation', 'epilation', 'laser' ), array( 'spa,massage', 'spa-bien-etre', 'sauna' ) ) as $i => [ $category, $page, $image ] ) {
+		foreach ( array( array( 'visage', 'soins-visage', 'visage' ), array( 'epilation', 'epilation', 'epilation' ), array( 'spa,massage', 'spa-bien-etre', 'sauna' ) ) as $i => [ $category, $page, $image ] ) {
 			$universes[] = $this->image( $image ) . $this->heading( $t['univers'][1][ $i ], 3, $url( $page ) ) . $block( 'liens', array( 'category' => $category ) );
 		}
 		$out .= $this->section( $this->heading( $t['univers'][0] ) . $this->columns( $universes, 'univers' ) );
@@ -323,7 +335,6 @@ final class Elysea_Seeder {
 		update_option( 'page_on_front', $fr['accueil'] );
 		update_option( 'page_for_posts', $fr['journal'] );
 		update_option( 'wp_page_for_privacy_policy', $fr['confidentialite'] );
-		update_option( 'permalink_structure', '/%postname%/' );
 		update_option( 'timezone_string', 'Europe/Brussels' );
 		update_option( 'date_format', 'j F Y' );
 		update_option( 'default_comment_status', 'closed' );
@@ -335,7 +346,6 @@ final class Elysea_Seeder {
 			}
 		}
 		update_option( 'elysea_settings', $settings );
-		$GLOBALS['wp_rewrite']->init();
 		if ( function_exists( 'PLL' ) && PLL() ) {
 			PLL()->model->languages->clean_cache();
 		}
@@ -411,6 +421,9 @@ add_action(
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( 'Accès refusé.', 403 );
 		}
+		if ( Elysea_Seeder::problem() ) {
+			wp_die( esc_html( Elysea_Seeder::problem() ), '', array( 'back_link' => true ) );
+		}
 		( new Elysea_Seeder() )->run();
 		wp_safe_redirect( admin_url( 'options-general.php?page=elysea&settings-updated=true' ) );
 		exit;
@@ -418,5 +431,10 @@ add_action(
 );
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
-	WP_CLI::add_command( 'elysea seed', static fn() => WP_CLI::success( ( new Elysea_Seeder() )->run() ) );
+	WP_CLI::add_command( 'elysea seed', static function () {
+		if ( Elysea_Seeder::problem() ) {
+			WP_CLI::error( Elysea_Seeder::problem() );
+		}
+		WP_CLI::success( ( new Elysea_Seeder() )->run() );
+	} );
 }

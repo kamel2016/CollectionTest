@@ -172,3 +172,24 @@ function elysea_socials(): array {
 	}
 	return $out;
 }
+
+/** Texte alternatif d'une image dans une langue (fr par défaut). */
+function elysea_image_alt( int $id, string $lang = '' ): string {
+	$alt    = (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
+	$others = get_post_meta( $id, '_elysea_alt', true );
+	$lang   = $lang ?: substr( determine_locale(), 0, 2 );
+	// Un texte modifié dans la médiathèque l'emporte sur les traductions de départ.
+	return is_array( $others ) && $alt === ( $others['fr'] ?? '' ) ? ( $others[ $lang ] ?? $alt ) : $alt;
+}
+
+add_filter(
+	'wp_get_attachment_image_attributes',
+	static function ( array $attr, WP_Post $image ): array {
+		if ( ! is_admin() && get_post_meta( $image->ID, '_elysea_alt', true ) ) {
+			$attr['alt'] = elysea_image_alt( $image->ID );
+		}
+		return $attr;
+	},
+	10,
+	2
+);

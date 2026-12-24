@@ -72,7 +72,7 @@ add_action(
 		$image = $image ?: get_post_thumbnail_id( (int) get_option( 'page_on_front' ) );
 		$src   = $image ? wp_get_attachment_image_src( $image, 'large' ) : false;
 		if ( $src ) {
-			$tags += array( 'og:image' => $src[0], 'og:image:width' => $src[1], 'og:image:height' => $src[2], 'og:image:alt' => get_post_meta( $image, '_wp_attachment_image_alt', true ) );
+			$tags += array( 'og:image' => $src[0], 'og:image:width' => $src[1], 'og:image:height' => $src[2], 'og:image:alt' => elysea_image_alt( (int) $image ) );
 		}
 		if ( is_singular( 'post' ) ) {
 			$tags += array( 'article:published_time' => get_the_date( 'c', $id ), 'article:modified_time' => get_the_modified_date( 'c', $id ) );

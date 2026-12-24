@@ -38,6 +38,7 @@ function elysea_settings_fields(): array {
 			'page_services'     => array( 'Page des prestations', 'page', 0, '' ),
 		),
 		'Tarifs'                       => array(
+			'stock_photos' => array( 'Photos d’illustration', 'checkbox', 1, 'Affiche en bas de page que les photos ne montrent pas le centre. À décocher quand toutes les photos seront les vôtres.' ),
 			'prices_final' => array( 'Tarifs validés', 'checkbox', 0, 'Décoché : la mention « tarifs indicatifs » s’affiche et les prix ne sont pas transmis aux moteurs de recherche.' ),
 		),
 		'Réseaux sociaux'              => array(

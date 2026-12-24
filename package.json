@@ -4,7 +4,8 @@
 	"description": "Tests du site WordPress. Rien ici n'est nécessaire en production.",
 	"scripts": {
 		"test": "node tests/parcours.js",
-		"audit": "node tests/audit.js"
+		"audit": "node tests/audit.js",
+		"liens": "node tests/liens.js"
 	},
 	"devDependencies": {
 		"axe-core": "^4.10.0",

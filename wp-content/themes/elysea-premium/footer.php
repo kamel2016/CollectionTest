@@ -49,7 +49,7 @@ $elysea_socials  = function_exists( 'elysea_socials' ) ? elysea_socials() : arra
 		<?php endif; ?>
 	</div>
 	<div class="site-footer__legal">
-		<p>© <?php echo esc_html( wp_date( 'Y' ) . ' ' . ( elysea_theme_opt( 'name' ) ?: get_bloginfo( 'name' ) ) ); ?></p>
+		<p>© <?php echo esc_html( wp_date( 'Y' ) . ' ' . ( elysea_theme_opt( 'name' ) ?: get_bloginfo( 'name' ) ) ); ?><?php if ( elysea_theme_opt( 'stock_photos' ) ) : ?><br><?php esc_html_e( 'Les photos sont des illustrations et ne montrent pas le centre.', 'elysea-premium' ); ?><?php endif; ?></p>
 		<nav aria-label="<?php esc_attr_e( 'Informations légales', 'elysea-premium' ); ?>">
 			<?php wp_nav_menu( array( 'theme_location' => 'legal', 'container' => false, 'depth' => 1, 'fallback_cb' => false ) ); ?>
 			<?php if ( function_exists( 'elysea_has_trackers' ) ) : ?>

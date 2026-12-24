@@ -189,7 +189,7 @@ details > :not(summary) { max-width: 40rem; margin: 0 0 1.5rem; }
 .immersif .wp-block-cover__inner-container > * { margin-inline: auto; }
 .immersif .wp-block-cover__inner-container > * + * { margin-top: 1.5rem; }
 .immersif p { max-width: 32rem; font-size: var(--wp--preset--font-size--chapo); }
-.relief { background: url(../relief.svg) center bottom / cover no-repeat; padding-bottom: clamp(9rem, 20vw, 17rem); }
+.relief { background: url(../relief.svg) center bottom / max(100%, 60rem) clamp(8rem, 18vw, 16rem) no-repeat; padding-bottom: clamp(9rem, 20vw, 17rem); }
 .relief .wp-block-columns { row-gap: 2.5rem; }
 .relief h3 + p { margin-top: .5rem; }
 .cta { background: var(--champagne); }

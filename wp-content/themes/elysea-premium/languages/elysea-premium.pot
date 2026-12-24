@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-24T21:56:00+00:00\n"
+"POT-Creation-Date: 2026-12-24T22:03:14+00:00\n"
 "Project-Id-Version: Élyséa Premium 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/elysea-premium\n"
 "X-Domain: elysea-premium\n"
@@ -55,6 +55,10 @@ msgstr ""
 
 #: footer.php:42
 msgid "Nous suivre"
+msgstr ""
+
+#: footer.php:52
+msgid "Les photos sont des illustrations et ne montrent pas le centre."
 msgstr ""
 
 #: footer.php:53
@@ -116,6 +120,56 @@ msgstr ""
 
 #: index.php:31
 msgid "Rien ne correspond pour le moment. Essayez un autre mot, ou parcourez nos prestations."
+msgstr ""
+
+#: patterns/appel-rendez-vous.php:3
+msgctxt "Pattern title"
+msgid "Appel à prendre rendez-vous"
+msgstr ""
+
+#: patterns/appel-rendez-vous.php:6
+msgctxt "Pattern description"
+msgid "Bandeau champagne de fin de page."
+msgstr ""
+
+#: patterns/banniere.php:3
+msgctxt "Pattern title"
+msgid "Bannière avec photo"
+msgstr ""
+
+#: patterns/banniere.php:6
+msgctxt "Pattern description"
+msgid "Grande photo, titre et deux boutons. Choisissez l’image dans la barre du bloc."
+msgstr ""
+
+#: patterns/questions.php:3
+msgctxt "Pattern title"
+msgid "Questions fréquentes"
+msgstr ""
+
+#: patterns/questions.php:6
+msgctxt "Pattern description"
+msgid "Questions en accordéon, transmises aussi aux moteurs de recherche."
+msgstr ""
+
+#: patterns/soins-signature.php:3
+msgctxt "Pattern title"
+msgid "Soins signature"
+msgstr ""
+
+#: patterns/soins-signature.php:6
+msgctxt "Pattern description"
+msgid "Cartes des prestations mises en avant, tenues à jour automatiquement."
+msgstr ""
+
+#: patterns/texte-photo.php:3
+msgctxt "Pattern title"
+msgid "Texte et photo encadrée"
+msgstr ""
+
+#: patterns/texte-photo.php:6
+msgctxt "Pattern description"
+msgid "Deux colonnes : un texte et une photo dans l’écrin doré."
 msgstr ""
 
 #: searchform.php:10
