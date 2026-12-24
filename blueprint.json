@@ -1,0 +1,24 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": { "title": "L'Écrin des Ardennes", "author": "kamel2016" },
+	"landingPage": "/",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"features": { "networking": true },
+	"login": true,
+	"steps": [
+		{ "step": "setSiteLanguage", "language": "fr_FR" },
+		{ "step": "setSiteOptions", "options": { "blogname": "L'Écrin des Ardennes", "blogdescription": "" } },
+		{
+			"step": "installTheme",
+			"themeData": { "resource": "git:directory", "url": "https://github.com/kamel2016/CollectionTest", "ref": "claude/quirky-euler-qdfflp", "refType": "branch", "path": "wp-content/themes/elysea-premium" },
+			"options": { "activate": true, "targetFolderName": "elysea-premium" }
+		},
+		{ "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "polylang" }, "options": { "activate": true } },
+		{
+			"step": "installPlugin",
+			"pluginData": { "resource": "git:directory", "url": "https://github.com/kamel2016/CollectionTest", "ref": "claude/quirky-euler-qdfflp", "refType": "branch", "path": "wp-content/plugins/elysea-core" },
+			"options": { "activate": true, "targetFolderName": "elysea-core" }
+		},
+		{ "step": "runPHP", "code": "<?php require_once '/wordpress/wp-load.php'; set_time_limit( 0 ); delete_transient( 'pll_activation_redirect' ); ( new Elysea_Seeder() )->run();" }
+	]
+}
