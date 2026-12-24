@@ -1,0 +1,282 @@
+# Copyright (C) 2026 
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl_NL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-24T21:56:00+00:00\n"
+"Project-Id-Version: Élyséa Premium 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/elysea-premium\n"
+"X-Domain: elysea-premium\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "Élyséa Premium"
+msgstr ""
+
+#. Description of the theme
+#: style.css:3
+msgid "Thème sur mesure pour L'Écrin des Ardennes, centre esthétique et spa à Bastogne."
+msgstr ""
+
+#: 404.php:12
+msgid "Cette page n’existe pas ou plus"
+msgstr "Deze pagina bestaat niet of niet meer"
+
+#: 404.php:13
+msgid "Voici de quoi retrouver votre chemin."
+msgstr "Zo vindt u de weg terug."
+
+#: 404.php:15
+msgid "Voir les prestations"
+msgstr "Bekijk de behandelingen"
+
+#: 404.php:16
+msgid "Retour à l’accueil"
+msgstr "Terug naar de startpagina"
+
+#: footer.php:27
+msgid "Nous contacter"
+msgstr "Contact opnemen"
+
+#: footer.php:32
+msgid "Horaires"
+msgstr "Openingsuren"
+
+#: footer.php:36
+#: footer.php:37
+msgid "Prestations"
+msgstr "Behandelingen"
+
+#: footer.php:42
+msgid "Nous suivre"
+msgstr "Volg ons"
+
+#: footer.php:53
+msgid "Informations légales"
+msgstr "Wettelijke informatie"
+
+#: footer.php:56
+msgid "Gestion des cookies"
+msgstr "Cookie-instellingen"
+
+#: footer.php:67
+msgid "Appeler"
+msgstr "Bellen"
+
+#: footer.php:69
+#: header.php:40
+#: single-prestations.php:16
+#: single.php:33
+msgid "Prendre rendez-vous"
+msgstr "Afspraak maken"
+
+#: header.php:19
+msgid "Aller au contenu"
+msgstr "Naar de inhoud"
+
+#: header.php:23
+msgid "Menu"
+msgstr "Menu"
+
+#: header.php:25
+msgid "Navigation principale"
+msgstr "Hoofdnavigatie"
+
+#: inc/template-tags.php:48
+msgid "Langue"
+msgstr "Taal"
+
+#: inc/template-tags.php:69
+msgid "Fil d’Ariane"
+msgstr "Kruimelpad"
+
+#. translators: %s: date
+#: inc/template-tags.php:110
+#, php-format
+msgid "Mis à jour le %s"
+msgstr "Bijgewerkt op %s"
+
+#. translators: %s: nom du relecteur
+#: inc/template-tags.php:113
+#, php-format
+msgid "Contenu relu par %s"
+msgstr "Inhoud nagelezen door %s"
+
+#. translators: %s: recherche
+#: index.php:14
+#, php-format
+msgid "Recherche : %s"
+msgstr "Zoeken: %s"
+
+#: index.php:31
+msgid "Rien ne correspond pour le moment. Essayez un autre mot, ou parcourez nos prestations."
+msgstr "Niets gevonden. Probeer een ander woord of bekijk onze behandelingen."
+
+#: searchform.php:10
+msgid "Rechercher sur le site"
+msgstr "Zoeken op de site"
+
+#: searchform.php:12
+msgid "Rechercher"
+msgstr "Zoeken"
+
+#: single-prestations.php:16
+msgid "Demander une consultation"
+msgstr "Raadpleging aanvragen"
+
+#: single-prestations.php:39
+msgid "Informations pratiques"
+msgstr "Praktische informatie"
+
+#: single-prestations.php:40
+msgid "Précautions avant et après"
+msgstr "Voorzorgen voor en na"
+
+#: single-prestations.php:41
+msgid "Contre-indications"
+msgstr "Tegenindicaties"
+
+#: single-prestations.php:44
+msgid "Questions fréquentes"
+msgstr "Veelgestelde vragen"
+
+#: single-prestations.php:56
+msgid "Durées et tarifs"
+msgstr "Duur en prijzen"
+
+#: single-prestations.php:56
+msgid "Rendez-vous"
+msgstr "Afspraken"
+
+#: single-prestations.php:61
+msgid "Les honoraires et les modalités vous sont communiqués par le médecin lors de la consultation."
+msgstr "De arts deelt de honoraria en praktische afspraken mee tijdens de raadpleging."
+
+#: single-prestations.php:67
+msgid "Poser une question"
+msgstr "Stel een vraag"
+
+#: single-prestations.php:76
+msgid "Galerie"
+msgstr "Galerij"
+
+#: single-prestations.php:84
+msgid "À associer à ce soin"
+msgstr "Goed te combineren"
+
+#: single.php:18
+msgid "Sources"
+msgstr "Bronnen"
+
+#. translators: %s: date
+#: single.php:29
+#, php-format
+msgid "Publié le %s"
+msgstr "Gepubliceerd op %s"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Ivoire"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Beige champagne"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Taupe (décor)"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Taupe foncé (texte)"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Noir doux"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Blanc"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Doré (décor)"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Doré foncé (texte)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Cormorant Garamond"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Manrope"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Petit"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Normal"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Chapô"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Titre 3"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Titre 2"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Titre 1"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Petit"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Moyen"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Grand"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Section"
+msgstr ""

@@ -1,0 +1,68 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"layout": { "contentSize": "44rem", "wideSize": "77.5rem" },
+		"color": {
+			"custom": false, "customGradient": false, "defaultPalette": false, "defaultGradients": false, "defaultDuotone": false,
+			"palette": [
+				{ "slug": "ivoire", "name": "Ivoire", "color": "#F8F5F0" },
+				{ "slug": "champagne", "name": "Beige champagne", "color": "#E8DED0" },
+				{ "slug": "taupe", "name": "Taupe (décor)", "color": "#A89988" },
+				{ "slug": "taupe-fonce", "name": "Taupe foncé (texte)", "color": "#655A4E" },
+				{ "slug": "noir", "name": "Noir doux", "color": "#242424" },
+				{ "slug": "blanc", "name": "Blanc", "color": "#FFFFFF" },
+				{ "slug": "dore", "name": "Doré (décor)", "color": "#B89B72" },
+				{ "slug": "dore-fonce", "name": "Doré foncé (texte)", "color": "#7A5F37" }
+			]
+		},
+		"typography": {
+			"customFontSize": false, "defaultFontSizes": false, "fluid": true,
+			"fontFamilies": [
+				{ "slug": "titre", "name": "Cormorant Garamond", "fontFamily": "\"Cormorant Garamond\", \"Cormorant fallback\", Georgia, serif", "fontFace": [
+					{ "fontFamily": "Cormorant Garamond", "fontWeight": "300 700", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/cormorant-garamond-latin-wght-normal.woff2"] },
+					{ "fontFamily": "Cormorant Garamond", "fontWeight": "300 700", "fontStyle": "italic", "fontDisplay": "swap", "src": ["file:./assets/fonts/cormorant-garamond-latin-wght-italic.woff2"] }
+				] },
+				{ "slug": "texte", "name": "Manrope", "fontFamily": "Manrope, \"Manrope fallback\", Arial, sans-serif", "fontFace": [
+					{ "fontFamily": "Manrope", "fontWeight": "200 800", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/manrope-latin-wght-normal.woff2"] }
+				] }
+			],
+			"fontSizes": [
+				{ "slug": "petit", "name": "Petit", "size": "0.9375rem", "fluid": false },
+				{ "slug": "normal", "name": "Normal", "size": "1.0625rem", "fluid": false },
+				{ "slug": "chapo", "name": "Chapô", "size": "1.25rem", "fluid": { "min": "1.125rem", "max": "1.25rem" } },
+				{ "slug": "titre-3", "name": "Titre 3", "size": "1.75rem", "fluid": { "min": "1.5rem", "max": "1.75rem" } },
+				{ "slug": "titre-2", "name": "Titre 2", "size": "3.25rem", "fluid": { "min": "2.25rem", "max": "3.25rem" } },
+				{ "slug": "titre-1", "name": "Titre 1", "size": "5.25rem", "fluid": { "min": "2.75rem", "max": "5.25rem" } }
+			]
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"spacingSizes": [
+				{ "slug": "20", "name": "Petit", "size": "1rem" },
+				{ "slug": "30", "name": "Moyen", "size": "1.75rem" },
+				{ "slug": "40", "name": "Grand", "size": "clamp(2rem, 5vw, 4.5rem)" },
+				{ "slug": "50", "name": "Section", "size": "clamp(4rem, 9vw, 8rem)" }
+			]
+		}
+	},
+	"styles": {
+		"color": { "background": "var(--wp--preset--color--ivoire)", "text": "var(--wp--preset--color--noir)" },
+		"typography": { "fontFamily": "var(--wp--preset--font-family--texte)", "fontSize": "var(--wp--preset--font-size--normal)", "lineHeight": "1.7" },
+		"spacing": { "blockGap": "1.5rem" },
+		"elements": {
+			"heading": { "typography": { "fontFamily": "var(--wp--preset--font-family--titre)", "fontWeight": "500", "lineHeight": "1.08", "letterSpacing": "-0.012em" } },
+			"h1": { "typography": { "fontSize": "var(--wp--preset--font-size--titre-1)", "fontWeight": "400", "lineHeight": "1" } },
+			"h2": { "typography": { "fontSize": "var(--wp--preset--font-size--titre-2)", "fontWeight": "400" } },
+			"h3": { "typography": { "fontSize": "var(--wp--preset--font-size--titre-3)", "lineHeight": "1.2" } },
+			"link": { "color": { "text": "inherit" } },
+			"button": {
+				"color": { "background": "var(--wp--preset--color--noir)", "text": "var(--wp--preset--color--ivoire)" },
+				"border": { "radius": "0", "width": "1px", "style": "solid", "color": "var(--wp--preset--color--noir)" },
+				"typography": { "fontSize": "var(--wp--preset--font-size--petit)", "fontWeight": "600", "lineHeight": "1.3" },
+				"spacing": { "padding": { "top": "1rem", "bottom": "1rem", "left": "1.75rem", "right": "1.75rem" } }
+			}
+		}
+	}
+}

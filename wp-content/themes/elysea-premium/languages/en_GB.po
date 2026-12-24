@@ -1,0 +1,282 @@
+# Copyright (C) 2026 
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-24T21:56:00+00:00\n"
+"Project-Id-Version: Élyséa Premium 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/elysea-premium\n"
+"X-Domain: elysea-premium\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "Élyséa Premium"
+msgstr ""
+
+#. Description of the theme
+#: style.css:3
+msgid "Thème sur mesure pour L'Écrin des Ardennes, centre esthétique et spa à Bastogne."
+msgstr ""
+
+#: 404.php:12
+msgid "Cette page n’existe pas ou plus"
+msgstr "This page does not exist, or no longer does"
+
+#: 404.php:13
+msgid "Voici de quoi retrouver votre chemin."
+msgstr "Here is how to find your way back."
+
+#: 404.php:15
+msgid "Voir les prestations"
+msgstr "See the treatments"
+
+#: 404.php:16
+msgid "Retour à l’accueil"
+msgstr "Back to home"
+
+#: footer.php:27
+msgid "Nous contacter"
+msgstr "Contact us"
+
+#: footer.php:32
+msgid "Horaires"
+msgstr "Opening hours"
+
+#: footer.php:36
+#: footer.php:37
+msgid "Prestations"
+msgstr "Treatments"
+
+#: footer.php:42
+msgid "Nous suivre"
+msgstr "Follow us"
+
+#: footer.php:53
+msgid "Informations légales"
+msgstr "Legal information"
+
+#: footer.php:56
+msgid "Gestion des cookies"
+msgstr "Cookie settings"
+
+#: footer.php:67
+msgid "Appeler"
+msgstr "Call"
+
+#: footer.php:69
+#: header.php:40
+#: single-prestations.php:16
+#: single.php:33
+msgid "Prendre rendez-vous"
+msgstr "Book an appointment"
+
+#: header.php:19
+msgid "Aller au contenu"
+msgstr "Skip to content"
+
+#: header.php:23
+msgid "Menu"
+msgstr "Menu"
+
+#: header.php:25
+msgid "Navigation principale"
+msgstr "Main navigation"
+
+#: inc/template-tags.php:48
+msgid "Langue"
+msgstr "Language"
+
+#: inc/template-tags.php:69
+msgid "Fil d’Ariane"
+msgstr "Breadcrumb"
+
+#. translators: %s: date
+#: inc/template-tags.php:110
+#, php-format
+msgid "Mis à jour le %s"
+msgstr "Updated on %s"
+
+#. translators: %s: nom du relecteur
+#: inc/template-tags.php:113
+#, php-format
+msgid "Contenu relu par %s"
+msgstr "Content reviewed by %s"
+
+#. translators: %s: recherche
+#: index.php:14
+#, php-format
+msgid "Recherche : %s"
+msgstr "Search: %s"
+
+#: index.php:31
+msgid "Rien ne correspond pour le moment. Essayez un autre mot, ou parcourez nos prestations."
+msgstr "Nothing matches at the moment. Try another word, or browse our treatments."
+
+#: searchform.php:10
+msgid "Rechercher sur le site"
+msgstr "Search the site"
+
+#: searchform.php:12
+msgid "Rechercher"
+msgstr "Search"
+
+#: single-prestations.php:16
+msgid "Demander une consultation"
+msgstr "Request a consultation"
+
+#: single-prestations.php:39
+msgid "Informations pratiques"
+msgstr "Practical information"
+
+#: single-prestations.php:40
+msgid "Précautions avant et après"
+msgstr "Precautions before and after"
+
+#: single-prestations.php:41
+msgid "Contre-indications"
+msgstr "Contraindications"
+
+#: single-prestations.php:44
+msgid "Questions fréquentes"
+msgstr "Frequently asked questions"
+
+#: single-prestations.php:56
+msgid "Durées et tarifs"
+msgstr "Lengths and prices"
+
+#: single-prestations.php:56
+msgid "Rendez-vous"
+msgstr "Appointments"
+
+#: single-prestations.php:61
+msgid "Les honoraires et les modalités vous sont communiqués par le médecin lors de la consultation."
+msgstr "The doctor explains the fees and practical arrangements during the consultation."
+
+#: single-prestations.php:67
+msgid "Poser une question"
+msgstr "Ask a question"
+
+#: single-prestations.php:76
+msgid "Galerie"
+msgstr "Gallery"
+
+#: single-prestations.php:84
+msgid "À associer à ce soin"
+msgstr "Goes well with this treatment"
+
+#: single.php:18
+msgid "Sources"
+msgstr "Sources"
+
+#. translators: %s: date
+#: single.php:29
+#, php-format
+msgid "Publié le %s"
+msgstr "Published on %s"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Ivoire"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Beige champagne"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Taupe (décor)"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Taupe foncé (texte)"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Noir doux"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Blanc"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Doré (décor)"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Doré foncé (texte)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Cormorant Garamond"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Manrope"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Petit"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Normal"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Chapô"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Titre 3"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Titre 2"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Titre 1"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Petit"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Moyen"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Grand"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Section"
+msgstr ""

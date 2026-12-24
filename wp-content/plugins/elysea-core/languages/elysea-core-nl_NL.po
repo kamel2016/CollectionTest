@@ -1,0 +1,342 @@
+# Copyright (C) 2026 
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl_NL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-24T21:55:59+00:00\n"
+"Project-Id-Version: Élyséa Core 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/elysea-core\n"
+"X-Domain: elysea-core\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: elysea-core.php:3
+msgid "Élyséa Core"
+msgstr ""
+
+#. Description of the plugin
+#: elysea-core.php:4
+msgid "Prestations, demandes de rendez-vous, avis, équipe, SEO, données structurées et consentement pour L'Écrin des Ardennes."
+msgstr ""
+
+#. translators: %s: nom de la prestation
+#: includes/blocks.php:73
+#, php-format
+msgid "Réserver : %s"
+msgstr "Reserveren: %s"
+
+#: includes/blocks.php:74
+msgid "Réserver"
+msgstr "Reserveren"
+
+#: includes/blocks.php:120
+msgid "Formule"
+msgstr "Formule"
+
+#: includes/blocks.php:120
+msgid "Durée"
+msgstr "Duur"
+
+#: includes/blocks.php:120
+msgid "Tarif"
+msgstr "Prijs"
+
+#: includes/blocks.php:129
+msgid "Tarifs en euros, TVA comprise."
+msgstr "Prijzen in euro, btw inbegrepen."
+
+#: includes/blocks.php:130
+msgid "Tarifs indicatifs en euros, TVA comprise. Le montant exact vous est confirmé avant votre rendez-vous."
+msgstr "Richtprijzen in euro, btw inbegrepen. We bevestigen het juiste bedrag voor uw afspraak."
+
+#: includes/blocks.php:172
+msgid "Ils nous ont confié leur bien-être"
+msgstr "Wat onze klanten zeggen"
+
+#: includes/blocks.php:172
+msgid "Avis clients"
+msgstr "Beoordelingen"
+
+#: includes/blocks.php:185
+msgid "Les professionnels du centre"
+msgstr "De professionals van het centrum"
+
+#. translators: %s: numéro d'agrément
+#: includes/blocks.php:191
+#, php-format
+msgid "Numéro d’agrément : %s"
+msgstr "Erkenningsnummer: %s"
+
+#: includes/blocks.php:208
+msgid "Adresse"
+msgstr "Adres"
+
+#: includes/blocks.php:215
+msgid "Horaires"
+msgstr "Openingsuren"
+
+#: includes/blocks.php:217
+msgid "Plan d’accès"
+msgstr "Routeplan"
+
+#: includes/blocks.php:217
+msgid "Afficher la carte transmet votre adresse IP à son fournisseur."
+msgstr "Als u de kaart toont, wordt uw IP-adres naar de aanbieder verzonden."
+
+#: includes/blocks.php:217
+msgid "Afficher la carte"
+msgstr "Kaart tonen"
+
+#: includes/blocks.php:223
+msgid "À compléter avant la mise en ligne"
+msgstr "In te vullen voor de lancering"
+
+#: includes/blocks.php:225
+msgid "Dénomination"
+msgstr "Naam van de onderneming"
+
+#: includes/blocks.php:226
+msgid "Siège"
+msgstr "Zetel"
+
+#: includes/blocks.php:227
+msgid "Numéro d’entreprise"
+msgstr "Ondernemingsnummer"
+
+#: includes/blocks.php:228
+msgid "Numéro de TVA"
+msgstr "Btw-nummer"
+
+#: includes/blocks.php:229
+#: includes/forms.php:160
+msgid "E-mail"
+msgstr "E-mail"
+
+#: includes/blocks.php:230
+#: includes/forms.php:161
+msgid "Téléphone"
+msgstr "Telefoon"
+
+#: includes/blocks.php:231
+msgid "Hébergeur"
+msgstr "Hostingprovider"
+
+#: includes/consent.php:23
+msgid "Le centre est fermé ce jour-là. Choisissez un autre jour."
+msgstr "Het centrum is die dag gesloten. Kies een andere dag."
+
+#: includes/consent.php:35
+msgid "Gestion des cookies"
+msgstr "Cookie-instellingen"
+
+#: includes/consent.php:37
+msgid "Nous aimerions mesurer la fréquentation du site pour l’améliorer. Ces cookies ne sont déposés qu’avec votre accord, modifiable à tout moment en bas de page."
+msgstr "We willen het bezoek aan de site meten om ze te verbeteren. Deze cookies worden alleen geplaatst als u akkoord gaat. Onderaan de pagina kunt u uw keuze altijd wijzigen."
+
+#: includes/consent.php:39
+msgid "Accepter"
+msgstr "Aanvaarden"
+
+#: includes/consent.php:40
+msgid "Refuser"
+msgstr "Weigeren"
+
+#: includes/consent.php:43
+msgid "Ce site n’utilise que les cookies nécessaires à son fonctionnement. Il n’y a rien à régler."
+msgstr "Deze site gebruikt alleen de cookies die nodig zijn om te werken. U hoeft niets in te stellen."
+
+#: includes/consent.php:44
+msgid "Fermer"
+msgstr "Sluiten"
+
+#: includes/forms.php:12
+msgid "Matin (9h – 12h)"
+msgstr "Ochtend (9 – 12 uur)"
+
+#: includes/forms.php:13
+msgid "Après-midi (12h – 16h)"
+msgstr "Middag (12 – 16 uur)"
+
+#: includes/forms.php:14
+msgid "Fin de journée (16h – 19h)"
+msgstr "Late namiddag (16 – 19 uur)"
+
+#: includes/forms.php:59
+msgid "Le formulaire a expiré. Vérifiez vos informations, puis envoyez-le à nouveau."
+msgstr "Het formulier is verlopen. Controleer uw gegevens en verstuur het opnieuw."
+
+#: includes/forms.php:62
+msgid "Indiquez votre nom."
+msgstr "Vul uw naam in."
+
+#: includes/forms.php:65
+msgid "Indiquez une adresse e-mail valide, par exemple nom@domaine.be."
+msgstr "Vul een geldig e-mailadres in, bijvoorbeeld naam@domein.be."
+
+#: includes/forms.php:68
+msgid "Indiquez un numéro de téléphone valide."
+msgstr "Vul een geldig telefoonnummer in."
+
+#: includes/forms.php:73
+msgid "Choisissez une prestation."
+msgstr "Kies een behandeling."
+
+#: includes/forms.php:79
+msgid "Choisissez un jour d’ouverture, à partir de demain."
+msgstr "Kies een openingsdag, vanaf morgen."
+
+#: includes/forms.php:82
+msgid "Choisissez un moment de la journée."
+msgstr "Kies een moment van de dag."
+
+#: includes/forms.php:85
+msgid "Écrivez votre message (10 caractères minimum)."
+msgstr "Schrijf uw bericht (minstens 10 tekens)."
+
+#: includes/forms.php:88
+msgid "Votre accord est nécessaire pour traiter votre demande."
+msgstr "We hebben uw akkoord nodig om uw aanvraag te behandelen."
+
+#: includes/forms.php:97
+msgid "L’envoi n’a pas abouti. Patientez un instant, puis réessayez."
+msgstr "Het versturen is niet gelukt. Wacht even en probeer opnieuw."
+
+#: includes/forms.php:106
+msgid "Votre demande n’a pas pu être enregistrée. Réessayez dans quelques minutes."
+msgstr "Uw aanvraag kon niet worden bewaard. Probeer over enkele minuten opnieuw."
+
+#: includes/forms.php:126
+msgid "Merci, nous avons bien reçu votre demande."
+msgstr "Bedankt, we hebben uw aanvraag ontvangen."
+
+#: includes/forms.php:126
+#: includes/requests.php:46
+msgid "Votre rendez-vous sera ferme dès que nous vous aurons confirmé l’horaire par e-mail ou par téléphone."
+msgstr "Uw afspraak is definitief zodra we het uur per e-mail of telefoon bevestigen."
+
+#: includes/forms.php:126
+msgid "Nous vous répondrons à l’adresse indiquée."
+msgstr "We antwoorden op het opgegeven adres."
+
+#: includes/forms.php:134
+msgid "Certaines informations sont à corriger. Elles sont signalées ci-dessous."
+msgstr "Sommige gegevens moeten worden verbeterd. Ze zijn hieronder aangeduid."
+
+#: includes/forms.php:142
+msgid "Choisir une prestation"
+msgstr "Kies een behandeling"
+
+#: includes/forms.php:146
+msgid "Prestation souhaitée"
+msgstr "Gewenste behandeling"
+
+#: includes/forms.php:151
+msgid "Jour souhaité"
+msgstr "Gewenste dag"
+
+#: includes/forms.php:152
+msgid "Choisir"
+msgstr "Kies"
+
+#: includes/forms.php:156
+msgid "Moment de la journée"
+msgstr "Moment van de dag"
+
+#: includes/forms.php:159
+msgid "Nom et prénom"
+msgstr "Voor- en achternaam"
+
+#: includes/forms.php:161
+msgid "Téléphone (facultatif)"
+msgstr "Telefoon (optioneel)"
+
+#: includes/forms.php:164
+msgid "Précisions (facultatif)"
+msgstr "Opmerkingen (optioneel)"
+
+#: includes/forms.php:164
+msgid "Message"
+msgstr "Bericht"
+
+#: includes/forms.php:167
+msgid "N’indiquez aucune information de santé ici : nous en parlerons de vive voix."
+msgstr "Vermeld hier geen gezondheidsinformatie: dat bespreken we mondeling."
+
+#: includes/forms.php:169
+msgid "Cette demande concerne une consultation avec un médecin. Votre situation de santé sera abordée uniquement pendant cette consultation."
+msgstr "Deze aanvraag betreft een raadpleging bij een arts. Uw gezondheid wordt alleen tijdens die raadpleging besproken."
+
+#: includes/forms.php:173
+msgid "J’accepte que ces informations servent à traiter ma demande."
+msgstr "Ik ga ermee akkoord dat deze gegevens worden gebruikt om mijn aanvraag te behandelen."
+
+#: includes/forms.php:178
+msgid "Envoyer ma demande"
+msgstr "Mijn aanvraag versturen"
+
+#: includes/forms.php:178
+msgid "Envoyer le message"
+msgstr "Bericht versturen"
+
+#: includes/forms.php:184
+msgid "Prendre rendez-vous"
+msgstr "Afspraak maken"
+
+#: includes/helpers.php:48
+msgid "Sur demande"
+msgstr "Op aanvraag"
+
+#: includes/helpers.php:51
+msgid "Offert"
+msgstr "Gratis"
+
+#. translators: %s: prix
+#: includes/helpers.php:77
+#, php-format
+msgid "À partir de %s"
+msgstr "Vanaf %s"
+
+#: includes/helpers.php:156
+msgid "Fermé"
+msgstr "Gesloten"
+
+#. translators: %s: nom de la personne
+#: includes/requests.php:43
+#: includes/requests.php:182
+#, php-format
+msgid "Bonjour %s,"
+msgstr "Dag %s,"
+
+#. translators: 1: prestation, 2: date
+#: includes/requests.php:46
+#, php-format
+msgid "Nous avons bien reçu votre demande : %1$s, le %2$s."
+msgstr "We hebben uw aanvraag ontvangen: %1$s, op %2$s."
+
+#: includes/requests.php:48
+msgid "Nous avons bien reçu votre message et vous répondrons dès que possible."
+msgstr "We hebben uw bericht ontvangen en antwoorden zo snel mogelijk."
+
+#: includes/requests.php:50
+msgid "Nous avons bien reçu votre demande"
+msgstr "We hebben uw aanvraag ontvangen"
+
+#. translators: 1: prestation, 2: date, 3: heure
+#: includes/requests.php:184
+#, php-format
+msgid "Votre rendez-vous est confirmé : %1$s, le %2$s à %3$s."
+msgstr "Uw afspraak is bevestigd: %1$s, op %2$s om %3$s."
+
+#: includes/requests.php:186
+msgid "Votre rendez-vous est confirmé"
+msgstr "Uw afspraak is bevestigd"
+
+#: includes/schema.php:13
+msgid "Accueil"
+msgstr "Startpagina"

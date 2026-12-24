@@ -1,0 +1,13 @@
+{
+	"name": "ecrin-des-ardennes",
+	"private": true,
+	"description": "Tests du site WordPress. Rien ici n'est nécessaire en production.",
+	"scripts": {
+		"test": "node tests/parcours.js",
+		"audit": "node tests/audit.js"
+	},
+	"devDependencies": {
+		"axe-core": "^4.10.0",
+		"playwright": "^1.50.0"
+	}
+}

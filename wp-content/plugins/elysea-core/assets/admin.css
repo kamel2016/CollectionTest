@@ -1,0 +1,4 @@
+.elysea-field{margin:0 0 20px}.elysea-field>input:not([type=checkbox]),.elysea-field>textarea{display:block;width:100%;margin-top:4px}
+.elysea-row{display:grid;gap:8px;align-items:start;margin:8px 0}.elysea-rows--tarifs .elysea-row{grid-template-columns:1fr 100px 100px auto}.elysea-rows--faq .elysea-row{grid-template-columns:1fr 2fr auto}
+.elysea-gallery{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.elysea-gallery img{width:80px;height:80px;object-fit:cover}
+@media(max-width:782px){.elysea-rows .elysea-row{grid-template-columns:1fr}}

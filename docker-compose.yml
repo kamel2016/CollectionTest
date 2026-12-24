@@ -1,0 +1,28 @@
+# Environnement local : docker compose up -d, puis http://localhost:8080
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: ecrin
+      MARIADB_USER: ecrin
+      MARIADB_PASSWORD: local
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+  wordpress:
+    image: wordpress:php8.3-apache
+    depends_on: [db]
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: ecrin
+      WORDPRESS_DB_USER: ecrin
+      WORDPRESS_DB_PASSWORD: local
+    volumes:
+      - wp:/var/www/html
+      - ./wp-content/themes/elysea-premium:/var/www/html/wp-content/themes/elysea-premium
+      - ./wp-content/plugins/elysea-core:/var/www/html/wp-content/plugins/elysea-core
+volumes:
+  db:
+  wp:
