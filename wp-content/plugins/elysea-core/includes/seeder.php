@@ -37,7 +37,8 @@ final class Elysea_Seeder {
 		$this->fill();
 		$this->configure();
 		$this->menus();
-		flush_rewrite_rules();
+		// Recalculées à la prochaine visite, une fois les langues chargées par Polylang.
+		delete_option( 'rewrite_rules' );
 		return sprintf( '%d contenus disponibles en %d langue(s), %d image(s).', array_sum( array_map( 'count', $this->ids ) ), count( $this->langs ), count( $this->images ) );
 	}
 
