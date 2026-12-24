@@ -39,7 +39,7 @@ axe détecte une partie des problèmes seulement. Aucun test avec un lecteur d'�
 ## Pas testé
 
 - Test des résultats enrichis de Google et validateur schema.org : demandent un site en ligne.
-- Envoi réel d'e-mails : le serveur local n'en envoie pas. Contenu, destinataire et langue du message de confirmation ont été vérifiés.
+- Lecteur d’écran et envoi réel d'e-mails : le serveur local n'en envoie pas. Contenu, destinataire et langue du message de confirmation ont été vérifiés.
 - Yoast SEO, Safari, Firefox, téléphones réels.
 
 ## Reste à faire
