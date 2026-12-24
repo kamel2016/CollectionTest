@@ -18,7 +18,14 @@ final class Elysea_Seeder {
 
 	/** Les menus et le format des images dépendent du thème : il doit être actif avant la création. */
 	public static function problem(): string {
-		return 'elysea-premium' === get_template() ? '' : 'Activez d’abord le thème Élyséa Premium (Apparence › Thèmes), puis relancez.';
+		if ( 'elysea-premium' !== get_template() ) {
+			return 'Activez d’abord le thème Élyséa Premium (Apparence › Thèmes), puis relancez.';
+		}
+		// Sans langue définie, Polylang ne se charge que dans l'administration.
+		if ( defined( 'POLYLANG_VERSION' ) && ! ( function_exists( 'PLL' ) && PLL() ) ) {
+			return 'Polylang n’est pas chargé : lancez la création depuis l’administration ou WP-CLI.';
+		}
+		return '';
 	}
 
 	public function run(): string {
@@ -37,7 +44,10 @@ final class Elysea_Seeder {
 		$this->fill();
 		$this->configure();
 		$this->menus();
-		// Recalculées à la prochaine visite, une fois les langues chargées par Polylang.
+		// Langues, pages d'accueil traduites et adresses sont recalculées à la prochaine visite.
+		if ( function_exists( 'PLL' ) && PLL() ) {
+			PLL()->model->languages->clean_cache();
+		}
 		delete_option( 'rewrite_rules' );
 		return sprintf( '%d contenus disponibles en %d langue(s), %d image(s).', array_sum( array_map( 'count', $this->ids ) ), count( $this->langs ), count( $this->images ) );
 	}

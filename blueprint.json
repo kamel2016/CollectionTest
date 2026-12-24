@@ -19,6 +19,6 @@
 			"pluginData": { "resource": "git:directory", "url": "https://github.com/kamel2016/CollectionTest", "ref": "claude/quirky-euler-qdfflp", "refType": "branch", "path": "wp-content/plugins/elysea-core" },
 			"options": { "activate": true, "targetFolderName": "elysea-core" }
 		},
-		{ "step": "runPHP", "code": "<?php require_once '/wordpress/wp-load.php'; set_time_limit( 0 ); delete_transient( 'pll_activation_redirect' ); ( new Elysea_Seeder() )->run();" }
+		{ "step": "runPHP", "code": "<?php define( 'WP_ADMIN', true ); require_once '/wordpress/wp-load.php'; set_time_limit( 0 ); if ( Elysea_Seeder::problem() ) { throw new Exception( Elysea_Seeder::problem() ); } ( new Elysea_Seeder() )->run();" }
 	]
 }

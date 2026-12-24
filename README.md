@@ -11,6 +11,10 @@ Site WordPress d'un centre esthétique et spa à Bastogne, en français, anglais
 
 Le contenu et les demandes vivent dans le plugin : changer de thème ne fait rien perdre.
 
+## Essayer sans hébergement
+
+[Ouvrir le site dans WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/kamel2016/CollectionTest/claude/quirky-euler-qdfflp/blueprint.json). Un WordPress temporaire s'installe dans le navigateur, administration comprise. Les e-mails ne partent pas, et les modifications peuvent être perdues à la fermeture. Le lien suit la branche indiquée dans `blueprint.json`.
+
 ## Prérequis
 
 WordPress 6.6 ou plus (testé avec 7.2), PHP 8.2 ou plus (testé avec 8.3), MySQL ou MariaDB. Une seule extension tierce : [Polylang](https://wordpress.org/plugins/polylang/), gratuite.
