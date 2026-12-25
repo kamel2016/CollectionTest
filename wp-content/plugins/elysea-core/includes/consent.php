@@ -20,6 +20,8 @@ add_action(
 			'ga4'      => elysea_opt( 'ga4' ),
 			'matomo'   => elysea_opt( 'matomo_id' ) ? trailingslashit( elysea_opt( 'matomo_url' ) ) : '',
 			'site'     => elysea_opt( 'matomo_id' ),
+			'hour'     => __( 'Choisissez une heure.', 'elysea-core' ),
+			'full'     => __( 'Les heures n’ont pas pu être chargées. Réessayez, ou écrivez-nous.', 'elysea-core' ),
 			'closed'   => __( 'Le centre est fermé ce jour-là. Choisissez un autre jour.', 'elysea-core' ),
 		);
 		wp_add_inline_script( 'elysea-front', 'window.elysea=' . wp_json_encode( $config ) . ';', 'before' );

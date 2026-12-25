@@ -9,8 +9,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-24T22:03:18+00:00\n"
-"Project-Id-Version: Élyséa Core 1.0.0\n"
+"POT-Creation-Date: 2026-12-25T05:03:18+00:00\n"
+"Project-Id-Version: Élyséa Core 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/elysea-core\n"
 "X-Domain: elysea-core\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -26,132 +26,154 @@ msgid "Prestations, demandes de rendez-vous, avis, équipe, SEO, données struct
 msgstr ""
 
 #. translators: %s: nom de la prestation
-#: includes/blocks.php:73
+#: includes/blocks.php:77
 #, php-format
 msgid "Réserver : %s"
 msgstr "Book: %s"
 
-#: includes/blocks.php:74
+#: includes/blocks.php:78
 msgid "Réserver"
 msgstr "Book"
 
-#: includes/blocks.php:120
+#: includes/blocks.php:131
+msgid "Aussi au centre"
+msgstr "Also at the centre"
+
+#: includes/blocks.php:139
+msgid "Laissez votre adresse : vous recevrez un seul e-mail, le jour où les rendez-vous ouvrent."
+msgstr "Leave your address: you will receive a single email, the day bookings open."
+
+#: includes/blocks.php:141
+msgid "Offrir un bon cadeau"
+msgstr "Give a gift voucher"
+
+#: includes/blocks.php:160
 msgid "Formule"
 msgstr "Option"
 
-#: includes/blocks.php:120
+#: includes/blocks.php:160
+#: includes/helpers.php:105
 msgid "Durée"
 msgstr "Length"
 
-#: includes/blocks.php:120
+#: includes/blocks.php:160
 msgid "Tarif"
 msgstr "Price"
 
-#: includes/blocks.php:129
+#: includes/blocks.php:169
 msgid "Tarifs en euros, TVA comprise."
 msgstr "Prices in euros, VAT included."
 
-#: includes/blocks.php:130
+#: includes/blocks.php:170
 msgid "Tarifs indicatifs en euros, TVA comprise. Le montant exact vous est confirmé avant votre rendez-vous."
 msgstr "Indicative prices in euros, VAT included. We confirm the exact amount before your appointment."
 
-#: includes/blocks.php:172
+#: includes/blocks.php:212
 msgid "Ils nous ont confié leur bien-être"
 msgstr "What our clients say"
 
-#: includes/blocks.php:172
+#: includes/blocks.php:212
 msgid "Avis clients"
 msgstr "Client reviews"
 
-#: includes/blocks.php:185
+#: includes/blocks.php:225
 msgid "Les professionnels du centre"
 msgstr "The centre’s professionals"
 
 #. translators: %s: numéro d'agrément
-#: includes/blocks.php:191
+#: includes/blocks.php:231
 #, php-format
 msgid "Numéro d’agrément : %s"
 msgstr "Registration number: %s"
 
-#: includes/blocks.php:208
+#: includes/blocks.php:248
 msgid "Adresse"
 msgstr "Address"
 
-#: includes/blocks.php:215
-msgid "Horaires"
-msgstr "Opening hours"
+#: includes/blocks.php:258
+msgid "Venir au centre"
+msgstr "Getting here"
 
-#: includes/blocks.php:217
+#: includes/blocks.php:261
 msgid "Plan d’accès"
 msgstr "Map"
 
-#: includes/blocks.php:217
+#: includes/blocks.php:261
 msgid "Afficher la carte transmet votre adresse IP à son fournisseur."
 msgstr "Showing the map sends your IP address to its provider."
 
-#: includes/blocks.php:217
+#: includes/blocks.php:261
 msgid "Afficher la carte"
 msgstr "Show the map"
 
-#: includes/blocks.php:223
+#: includes/blocks.php:267
 msgid "À compléter avant la mise en ligne"
 msgstr "To be completed before launch"
 
-#: includes/blocks.php:225
+#: includes/blocks.php:269
 msgid "Dénomination"
 msgstr "Company name"
 
-#: includes/blocks.php:226
+#: includes/blocks.php:270
 msgid "Siège"
 msgstr "Registered office"
 
-#: includes/blocks.php:227
+#: includes/blocks.php:271
 msgid "Numéro d’entreprise"
 msgstr "Company number"
 
-#: includes/blocks.php:228
+#: includes/blocks.php:272
 msgid "Numéro de TVA"
 msgstr "VAT number"
 
-#: includes/blocks.php:229
-#: includes/forms.php:160
+#: includes/blocks.php:273
+#: includes/forms.php:288
 msgid "E-mail"
 msgstr "Email"
 
-#: includes/blocks.php:230
-#: includes/forms.php:161
+#: includes/blocks.php:274
+#: includes/forms.php:302
 msgid "Téléphone"
 msgstr "Phone"
 
-#: includes/blocks.php:231
+#: includes/blocks.php:275
 msgid "Hébergeur"
 msgstr "Hosting provider"
 
 #: includes/consent.php:23
+#: includes/forms.php:79
+msgid "Choisissez une heure."
+msgstr "Choose a time."
+
+#: includes/consent.php:24
+msgid "Les heures n’ont pas pu être chargées. Réessayez, ou écrivez-nous."
+msgstr "The times could not be loaded. Try again, or write to us."
+
+#: includes/consent.php:25
 msgid "Le centre est fermé ce jour-là. Choisissez un autre jour."
 msgstr "The centre is closed on that day. Choose another day."
 
-#: includes/consent.php:35
+#: includes/consent.php:37
 msgid "Gestion des cookies"
 msgstr "Cookie settings"
 
-#: includes/consent.php:37
+#: includes/consent.php:39
 msgid "Nous aimerions mesurer la fréquentation du site pour l’améliorer. Ces cookies ne sont déposés qu’avec votre accord, modifiable à tout moment en bas de page."
 msgstr "We would like to measure visits to improve the site. These cookies are only set if you agree, and you can change your mind at any time at the bottom of the page."
 
-#: includes/consent.php:39
+#: includes/consent.php:41
 msgid "Accepter"
 msgstr "Accept"
 
-#: includes/consent.php:40
+#: includes/consent.php:42
 msgid "Refuser"
 msgstr "Decline"
 
-#: includes/consent.php:43
+#: includes/consent.php:45
 msgid "Ce site n’utilise que les cookies nécessaires à son fonctionnement. Il n’y a rien à régler."
 msgstr "This site only uses the cookies it needs to work. There is nothing to set."
 
-#: includes/consent.php:44
+#: includes/consent.php:46
 msgid "Fermer"
 msgstr "Close"
 
@@ -167,176 +189,489 @@ msgstr "Afternoon (12 pm – 4 pm)"
 msgid "Fin de journée (16h – 19h)"
 msgstr "Late afternoon (4 pm – 7 pm)"
 
-#: includes/forms.php:59
-msgid "Le formulaire a expiré. Vérifiez vos informations, puis envoyez-le à nouveau."
-msgstr "The form has expired. Check your details, then send it again."
-
 #: includes/forms.php:62
-msgid "Indiquez votre nom."
-msgstr "Enter your name."
-
-#: includes/forms.php:65
-msgid "Indiquez une adresse e-mail valide, par exemple nom@domaine.be."
-msgstr "Enter a valid email address, for example name@domain.com."
-
-#: includes/forms.php:68
-msgid "Indiquez un numéro de téléphone valide."
-msgstr "Enter a valid phone number."
-
-#: includes/forms.php:73
 msgid "Choisissez une prestation."
 msgstr "Choose a treatment."
 
-#: includes/forms.php:79
+#: includes/forms.php:68
 msgid "Choisissez un jour d’ouverture, à partir de demain."
 msgstr "Choose an opening day, from tomorrow onwards."
 
-#: includes/forms.php:82
+#: includes/forms.php:81
+msgid "Cette heure n’est plus libre. Choisissez-en une autre."
+msgstr "This time is no longer free. Choose another one."
+
+#: includes/forms.php:86
 msgid "Choisissez un moment de la journée."
 msgstr "Choose a time of day."
 
-#: includes/forms.php:85
+#: includes/forms.php:95
+msgid "Indiquez un montant entre 20 et 1 000 €."
+msgstr "Enter an amount between €20 and €1,000."
+
+#: includes/forms.php:99
+msgid "Choisissez un montant ou un soin."
+msgstr "Choose an amount or a treatment."
+
+#: includes/forms.php:136
+msgid "Le formulaire a expiré. Vérifiez vos informations, puis envoyez-le à nouveau."
+msgstr "The form has expired. Check your details, then send it again."
+
+#: includes/forms.php:139
+msgid "Indiquez votre nom."
+msgstr "Enter your name."
+
+#: includes/forms.php:142
+msgid "Indiquez une adresse e-mail valide, par exemple nom@domaine.be."
+msgstr "Enter a valid email address, for example name@domain.com."
+
+#: includes/forms.php:145
+msgid "Indiquez un numéro de téléphone valide."
+msgstr "Enter a valid phone number."
+
+#: includes/forms.php:148
 msgid "Écrivez votre message (10 caractères minimum)."
 msgstr "Write your message (at least 10 characters)."
 
-#: includes/forms.php:88
+#: includes/forms.php:154
 msgid "Votre accord est nécessaire pour traiter votre demande."
 msgstr "We need your agreement to handle your request."
 
-#: includes/forms.php:97
+#: includes/forms.php:167
 msgid "L’envoi n’a pas abouti. Patientez un instant, puis réessayez."
 msgstr "The form was not sent. Wait a moment, then try again."
 
-#: includes/forms.php:106
+#: includes/forms.php:175
 msgid "Votre demande n’a pas pu être enregistrée. Réessayez dans quelques minutes."
 msgstr "Your request could not be saved. Try again in a few minutes."
 
-#: includes/forms.php:126
-msgid "Merci, nous avons bien reçu votre demande."
-msgstr "Thank you, we have received your request."
-
-#: includes/forms.php:126
-#: includes/requests.php:46
-msgid "Votre rendez-vous sera ferme dès que nous vous aurons confirmé l’horaire par e-mail ou par téléphone."
-msgstr "Your appointment is firm once we have confirmed the time by email or phone."
-
-#: includes/forms.php:126
-msgid "Nous vous répondrons à l’adresse indiquée."
-msgstr "We will reply to the address you gave."
-
-#: includes/forms.php:134
-msgid "Certaines informations sont à corriger. Elles sont signalées ci-dessous."
-msgstr "Some details need correcting. They are marked below."
-
-#: includes/forms.php:142
-msgid "Choisir une prestation"
-msgstr "Choose a treatment"
-
-#: includes/forms.php:146
-msgid "Prestation souhaitée"
-msgstr "Treatment"
-
-#: includes/forms.php:151
-msgid "Jour souhaité"
-msgstr "Preferred day"
-
-#: includes/forms.php:152
+#: includes/forms.php:207
+#: includes/forms.php:252
 msgid "Choisir"
 msgstr "Choose"
 
-#: includes/forms.php:156
+#: includes/forms.php:209
+msgid "Un montant au choix"
+msgstr "An amount of your choice"
+
+#: includes/forms.php:239
+msgid "Prestation souhaitée"
+msgstr "Treatment"
+
+#: includes/forms.php:242
+msgid "Jour souhaité"
+msgstr "Preferred day"
+
+#: includes/forms.php:248
+msgid "Heure"
+msgstr "Time"
+
+#: includes/forms.php:250
+msgid "Voir les heures libres"
+msgstr "See the free times"
+
+#: includes/forms.php:256
 msgid "Moment de la journée"
 msgstr "Time of day"
 
-#: includes/forms.php:159
-msgid "Nom et prénom"
-msgstr "Full name"
-
-#: includes/forms.php:161
-msgid "Téléphone (facultatif)"
-msgstr "Phone (optional)"
-
-#: includes/forms.php:164
-msgid "Précisions (facultatif)"
-msgstr "Details (optional)"
-
-#: includes/forms.php:164
-msgid "Message"
-msgstr "Message"
-
-#: includes/forms.php:167
-msgid "N’indiquez aucune information de santé ici : nous en parlerons de vive voix."
-msgstr "Please do not enter any health information here: we will talk about it in person."
-
-#: includes/forms.php:169
-msgid "Cette demande concerne une consultation avec un médecin. Votre situation de santé sera abordée uniquement pendant cette consultation."
-msgstr "This request is for a consultation with a doctor. Your health will only be discussed during that consultation."
-
-#: includes/forms.php:173
+#: includes/forms.php:261
 msgid "J’accepte que ces informations servent à traiter ma demande."
 msgstr "I agree to these details being used to handle my request."
 
-#: includes/forms.php:178
+#: includes/forms.php:264
+msgid "Votre rendez-vous sera ferme dès que nous vous aurons confirmé l’horaire par e-mail ou par téléphone."
+msgstr "Your appointment is firm once we have confirmed the time by email or phone."
+
+#: includes/forms.php:264
 msgid "Envoyer ma demande"
 msgstr "Send my request"
 
-#: includes/forms.php:178
+#: includes/forms.php:266
+msgid "Rien n’est encore payé. Nous vous écrivons pour convenir du règlement, puis vous recevez le bon par e-mail."
+msgstr "Nothing has been paid yet. We will write to you to agree on payment, then you receive the voucher by email."
+
+#: includes/forms.php:266
+msgid "Demander ce bon cadeau"
+msgstr "Request this gift voucher"
+
+#: includes/forms.php:268
+msgid "Vous recevrez un e-mail quand les rendez-vous seront ouverts."
+msgstr "You will receive an email when bookings open."
+
+#: includes/forms.php:268
+msgid "Me prévenir"
+msgstr "Notify me"
+
+#: includes/forms.php:268
+msgid "J’accepte de recevoir un e-mail à l’ouverture du centre. Mon adresse ne servira à rien d’autre."
+msgstr "I agree to receive an email when the centre opens. My address will not be used for anything else."
+
+#: includes/forms.php:270
+msgid "Nous vous répondrons à l’adresse indiquée."
+msgstr "We will reply to the address you gave."
+
+#: includes/forms.php:270
 msgid "Envoyer le message"
 msgstr "Send message"
 
-#: includes/forms.php:184
+#: includes/forms.php:277
+msgid "Merci, nous avons bien reçu votre demande."
+msgstr "Thank you, we have received your request."
+
+#: includes/forms.php:285
+msgid "Certaines informations sont à corriger. Elles sont signalées ci-dessous."
+msgstr "Some details need correcting. They are marked below."
+
+#: includes/forms.php:296
+msgid "Que voulez-vous offrir ?"
+msgstr "What would you like to give?"
+
+#: includes/forms.php:298
+msgid "Montant en euros, si vous offrez un montant"
+msgstr "Amount in euros, if you are giving an amount"
+
+#: includes/forms.php:299
+msgid "Prénom de la personne à qui vous l’offrez (facultatif)"
+msgstr "First name of the person you are giving it to (optional)"
+
+#: includes/forms.php:301
+msgid "Votre nom, tel qu’il figurera sur le bon"
+msgstr "Your name, as it will appear on the voucher"
+
+#: includes/forms.php:301
+msgid "Nom et prénom"
+msgstr "Full name"
+
+#: includes/forms.php:302
+msgid "Téléphone (facultatif)"
+msgstr "Phone (optional)"
+
+#: includes/forms.php:304
+msgid "Précisions (facultatif)"
+msgstr "Details (optional)"
+
+#: includes/forms.php:304
+msgid "Message"
+msgstr "Message"
+
+#: includes/forms.php:304
+msgid "Votre mot sur le bon (facultatif)"
+msgstr "Your message on the voucher (optional)"
+
+#: includes/forms.php:307
+msgid "N’indiquez aucune information de santé ici : nous en parlerons de vive voix."
+msgstr "Please do not enter any health information here: we will talk about it in person."
+
+#: includes/forms.php:309
+msgid "Cette demande concerne une consultation avec un médecin. Votre situation de santé sera abordée uniquement pendant cette consultation."
+msgstr "This request is for a consultation with a doctor. Your health will only be discussed during that consultation."
+
+#: includes/forms.php:330
+msgid "Les bons cadeaux seront disponibles à l’ouverture du centre."
+msgstr "Gift vouchers will be available when the centre opens."
+
+#: includes/forms.php:332
+msgid "Les bons cadeaux ne sont pas disponibles pour le moment."
+msgstr "Gift vouchers are not available at the moment."
+
+#: includes/forms.php:341
+#: includes/opening.php:31
 msgid "Prendre rendez-vous"
 msgstr "Book an appointment"
 
-#: includes/helpers.php:48
+#: includes/guide.php:13
+msgid "De quoi avez-vous envie ?"
+msgstr "What would you like?"
+
+#: includes/guide.php:15
+msgid "Un teint frais et reposé"
+msgstr "A fresh, rested complexion"
+
+#: includes/guide.php:16
+msgid "Une peau plus lisse"
+msgstr "Smoother skin"
+
+#: includes/guide.php:17
+msgid "Moins de poils"
+msgstr "Less hair"
+
+#: includes/guide.php:18
+msgid "Me détendre"
+msgstr "To unwind"
+
+#: includes/guide.php:22
+msgid "Qu’est-ce qui compte le plus ?"
+msgstr "What matters most?"
+
+#: includes/guide.php:24
+msgid "Un effet dès la première séance"
+msgstr "An effect from the first session"
+
+#: includes/guide.php:25
+msgid "Un effet plus durable, en plusieurs séances"
+msgstr "A longer-lasting effect, over several sessions"
+
+#: includes/guide.php:26
+msgid "Un vrai moment pour moi"
+msgstr "Real time for myself"
+
+#: includes/guide.php:30
+msgid "Combien de temps avez-vous ?"
+msgstr "How much time do you have?"
+
+#: includes/guide.php:32
+msgid "Une demi-heure"
+msgstr "Half an hour"
+
+#: includes/guide.php:33
+msgid "Une heure"
+msgstr "One hour"
+
+#: includes/guide.php:34
+msgid "Plus d’une heure"
+msgstr "More than an hour"
+
+#: includes/guide.php:79
+msgid "Aucun soin ne correspond exactement. Écrivez-nous, nous vous conseillerons."
+msgstr "No treatment matches exactly. Write to us and we will advise you."
+
+#: includes/guide.php:87
+msgid "Autre possibilité"
+msgstr "Another option"
+
+#: includes/guide.php:92
+msgid "Notre conseil"
+msgstr "Our suggestion"
+
+#: includes/guide.php:94
+msgid "Ce soin demande un peu plus de temps que prévu."
+msgstr "This treatment needs a little more time than you planned."
+
+#: includes/guide.php:96
+msgid "Lire la fiche du soin"
+msgstr "Read about the treatment"
+
+#: includes/guide.php:98
+msgid "Ce conseil ne tient pas compte de votre santé. Lisez les contre-indications sur la fiche du soin ; nous en parlons ensemble avant de commencer."
+msgstr "This suggestion does not take your health into account. Read the contraindications on the treatment page; we discuss them together before we start."
+
+#: includes/guide.php:108
+msgid "Trois questions, et nous vous proposons un soin."
+msgstr "Three questions, and we suggest a treatment."
+
+#: includes/guide.php:125
+msgid "Mettre à jour le conseil"
+msgstr "Update the suggestion"
+
+#: includes/guide.php:125
+msgid "Voir le soin conseillé"
+msgstr "See the suggested treatment"
+
+#: includes/helpers.php:59
 msgid "Sur demande"
 msgstr "On request"
 
-#: includes/helpers.php:51
+#: includes/helpers.php:62
 msgid "Offert"
 msgstr "Free"
 
 #. translators: %s: prix
-#: includes/helpers.php:77
+#: includes/helpers.php:87
 #, php-format
 msgid "À partir de %s"
 msgstr "From %s"
 
-#: includes/helpers.php:156
+#: includes/helpers.php:106
+msgid "Sensation"
+msgstr "What it feels like"
+
+#: includes/helpers.php:107
+msgid "Après le soin"
+msgstr "Afterwards"
+
+#: includes/helpers.php:108
+msgid "Séances"
+msgstr "Sessions"
+
+#: includes/helpers.php:187
 msgid "Fermé"
 msgstr "Closed"
 
+#. translators: 1: ville, 2: mois et année
+#: includes/opening.php:20
+#, php-format
+msgid "Ouverture à %1$s en %2$s"
+msgstr "Opening in %1$s in %2$s"
+
+#. translators: %s: ville
+#: includes/opening.php:23
+#, php-format
+msgid "Ouverture prochaine à %s"
+msgstr "Opening soon in %s"
+
+#: includes/opening.php:29
+msgid "Être prévenu de l’ouverture"
+msgstr "Tell me when you open"
+
+#: includes/opening.php:31
+msgid "Demander une consultation"
+msgstr "Request a consultation"
+
+#: includes/opening.php:35
+msgid "Horaires prévus"
+msgstr "Planned opening hours"
+
+#: includes/opening.php:35
+msgid "Horaires"
+msgstr "Opening hours"
+
+#: includes/opening.php:60
+msgid "Le centre se prépare. Laissez votre adresse : vous recevrez un seul e-mail, le jour où les rendez-vous ouvrent."
+msgstr "The centre is getting ready. Leave your address: you will receive a single email, the day bookings open."
+
+#. translators: 1: date, 2: heure
+#: includes/requests.php:58
+#, php-format
+msgid "%1$s à %2$s"
+msgstr "%1$s at %2$s"
+
 #. translators: %s: nom de la personne
-#: includes/requests.php:43
-#: includes/requests.php:182
+#: includes/requests.php:65
 #, php-format
 msgid "Bonjour %s,"
 msgstr "Hello %s,"
 
+#. translators: %s: adresse de la page de contact
+#: includes/requests.php:71
+#, php-format
+msgid "Une question, un changement ? %s"
+msgstr "A question or a change? %s"
+
 #. translators: 1: prestation, 2: date
-#: includes/requests.php:46
+#: includes/requests.php:97
 #, php-format
 msgid "Nous avons bien reçu votre demande : %1$s, le %2$s."
 msgstr "We have received your request: %1$s, on %2$s."
 
-#: includes/requests.php:48
+#. translators: %s: valeur du bon
+#: includes/requests.php:101
+#, php-format
+msgid "Nous avons bien reçu votre demande de bon cadeau : %s."
+msgstr "We have received your gift voucher request: %s."
+
+#: includes/requests.php:104
+msgid "Votre inscription est enregistrée"
+msgstr "You are on the list"
+
+#: includes/requests.php:104
+msgid "Pour ne plus figurer sur cette liste, écrivez-nous."
+msgstr "To be removed from this list, write to us."
+
+#: includes/requests.php:106
 msgid "Nous avons bien reçu votre message et vous répondrons dès que possible."
 msgstr "We have received your message and will reply as soon as possible."
 
-#: includes/requests.php:50
+#: includes/requests.php:108
 msgid "Nous avons bien reçu votre demande"
 msgstr "We have received your request"
 
-#. translators: 1: prestation, 2: date, 3: heure
-#: includes/requests.php:184
-#, php-format
-msgid "Votre rendez-vous est confirmé : %1$s, le %2$s à %3$s."
-msgstr "Your appointment is confirmed: %1$s, on %2$s at %3$s."
+#: includes/requests.php:245
+msgid "Votre bon cadeau"
+msgstr "Your gift voucher"
 
-#: includes/requests.php:186
+#. translators: 1: valeur, 2: date, 3: adresse
+#: includes/requests.php:247
+#, php-format
+msgid "Merci. Voici votre bon cadeau (%1$s), valable jusqu’au %2$s. Ouvrez ce lien pour l’imprimer ou le transférer : %3$s"
+msgstr "Thank you. Here is your gift voucher (%1$s), valid until %2$s. Open this link to print or forward it: %3$s"
+
+#: includes/requests.php:278
 msgid "Votre rendez-vous est confirmé"
 msgstr "Your appointment is confirmed"
+
+#. translators: 1: prestation, 2: date et heure
+#: includes/requests.php:280
+#, php-format
+msgid "Votre rendez-vous est confirmé : %1$s, le %2$s."
+msgstr "Your appointment is confirmed: %1$s, on %2$s."
+
+#: includes/requests.php:389
+msgid "Rappel de votre rendez-vous"
+msgstr "Reminder of your appointment"
+
+#. translators: 1: prestation, 2: date et heure
+#: includes/requests.php:391
+#, php-format
+msgid "Nous vous attendons bientôt : %1$s, le %2$s."
+msgstr "We look forward to seeing you soon: %1$s, on %2$s."
 
 #: includes/schema.php:13
 msgid "Accueil"
 msgstr "Home"
+
+#: includes/seo.php:32
+msgid "Soins du visage, épilation laser, massages, sauna et jacuzzi. Laissez votre e-mail pour être prévenu."
+msgstr "Facials, laser hair removal, massage, sauna and hot tub. Leave your email to be told."
+
+#: includes/slots.php:135
+msgid "Choisissez un soin et un jour pour voir les heures libres."
+msgstr "Choose a treatment and a day to see the free times."
+
+#: includes/slots.php:140
+msgid "Il n’y a plus d’heure libre ce jour-là."
+msgstr "There are no free times left on that day."
+
+#. translators: %s: date
+#: includes/slots.php:143
+#, php-format
+msgid "Prochain jour disponible : %s."
+msgstr "Next available day: %s."
+
+#: includes/slots.php:143
+msgid "Voir ce jour"
+msgstr "See this day"
+
+#: includes/vouchers.php:65
+msgid "Ce bon cadeau est introuvable. Vérifiez le lien reçu par e-mail."
+msgstr "This gift voucher cannot be found. Check the link you received by email."
+
+#: includes/vouchers.php:80
+#: includes/vouchers.php:88
+msgid "Bon cadeau"
+msgstr "Gift voucher"
+
+#: includes/vouchers.php:90
+msgid "Ce bon a déjà été utilisé."
+msgstr "This voucher has already been used."
+
+#: includes/vouchers.php:90
+msgid "Ce bon n’est plus valable."
+msgstr "This voucher is no longer valid."
+
+#. translators: %s: nom
+#: includes/vouchers.php:95
+#, php-format
+msgid "Pour %s"
+msgstr "For %s"
+
+#. translators: %s: nom
+#: includes/vouchers.php:101
+#, php-format
+msgid "De la part de %s"
+msgstr "From %s"
+
+#: includes/vouchers.php:103
+msgid "Code"
+msgstr "Code"
+
+#: includes/vouchers.php:104
+msgid "Valable jusqu’au"
+msgstr "Valid until"
+
+#: includes/vouchers.php:106
+msgid "À présenter lors du rendez-vous."
+msgstr "Please show it at your appointment."
+
+#: includes/vouchers.php:108
+msgid "Imprimer"
+msgstr "Print"

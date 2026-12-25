@@ -29,7 +29,7 @@ $elysea_socials  = function_exists( 'elysea_socials' ) ? elysea_socials() : arra
 		</div>
 		<?php if ( function_exists( 'elysea_hours_table' ) ) : ?>
 			<div>
-				<h2><?php esc_html_e( 'Horaires', 'elysea-premium' ); ?></h2>
+				<h2><?php echo esc_html( elysea_hours_title() ); ?></h2>
 				<?php echo elysea_hours_table(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			</div>
 		<?php endif; ?>
@@ -66,7 +66,7 @@ $elysea_socials  = function_exists( 'elysea_socials' ) ? elysea_socials() : arra
 		<?php if ( $elysea_phone ) : ?>
 			<a href="<?php echo esc_attr( elysea_phone_href() ); ?>" data-track="phone_click"><?php esc_html_e( 'Appeler', 'elysea-premium' ); ?></a>
 		<?php endif; ?>
-		<a class="mobile-bar__book" href="<?php echo esc_url( $elysea_booking ); ?>" data-track="booking_click"><?php esc_html_e( 'Prendre rendez-vous', 'elysea-premium' ); ?></a>
+		<a class="mobile-bar__book" href="<?php echo esc_url( $elysea_booking ); ?>" data-track="booking_click"><?php echo esc_html( elysea_theme_booking_label() ); ?></a>
 	</div>
 <?php endif; ?>
 <?php wp_footer(); ?>

@@ -30,7 +30,7 @@ while ( have_posts() ) :
 			?>
 		</p>
 		<?php if ( elysea_theme_booking() ) : ?>
-			<p><a class="button" href="<?php echo esc_url( elysea_theme_booking() ); ?>" data-track="booking_click"><?php esc_html_e( 'Prendre rendez-vous', 'elysea-premium' ); ?></a></p>
+			<p><a class="button" href="<?php echo esc_url( elysea_theme_booking() ); ?>" data-track="booking_click"><?php echo esc_html( elysea_theme_booking_label() ); ?></a></p>
 		<?php endif; ?>
 	</article>
 	<?php

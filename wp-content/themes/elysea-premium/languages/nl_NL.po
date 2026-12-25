@@ -9,8 +9,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-24T22:03:14+00:00\n"
-"Project-Id-Version: Élyséa Premium 1.0.0\n"
+"POT-Creation-Date: 2026-12-25T05:03:18+00:00\n"
+"Project-Id-Version: Élyséa Premium 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/elysea-premium\n"
 "X-Domain: elysea-premium\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -45,10 +45,6 @@ msgstr "Terug naar de startpagina"
 msgid "Nous contacter"
 msgstr "Contact opnemen"
 
-#: footer.php:32
-msgid "Horaires"
-msgstr "Openingsuren"
-
 #: footer.php:36
 #: footer.php:37
 msgid "Prestations"
@@ -74,41 +70,42 @@ msgstr "Cookie-instellingen"
 msgid "Appeler"
 msgstr "Bellen"
 
-#: footer.php:69
-#: header.php:40
-#: single-prestations.php:16
-#: single.php:33
-msgid "Prendre rendez-vous"
-msgstr "Afspraak maken"
-
 #: header.php:19
 msgid "Aller au contenu"
 msgstr "Naar de inhoud"
 
-#: header.php:23
+#: header.php:24
 msgid "Menu"
 msgstr "Menu"
 
-#: header.php:25
+#: header.php:26
 msgid "Navigation principale"
 msgstr "Hoofdnavigatie"
 
-#: inc/template-tags.php:48
+#: header.php:41
+msgid "Me prévenir"
+msgstr "Verwittig mij"
+
+#: inc/template-tags.php:24
+msgid "Prendre rendez-vous"
+msgstr "Afspraak maken"
+
+#: inc/template-tags.php:53
 msgid "Langue"
 msgstr "Taal"
 
-#: inc/template-tags.php:69
+#: inc/template-tags.php:74
 msgid "Fil d’Ariane"
 msgstr "Kruimelpad"
 
 #. translators: %s: date
-#: inc/template-tags.php:110
+#: inc/template-tags.php:115
 #, php-format
 msgid "Mis à jour le %s"
 msgstr "Bijgewerkt op %s"
 
 #. translators: %s: nom du relecteur
-#: inc/template-tags.php:113
+#: inc/template-tags.php:118
 #, php-format
 msgid "Contenu relu par %s"
 msgstr "Inhoud nagelezen door %s"
@@ -155,12 +152,12 @@ msgstr ""
 
 #: patterns/soins-signature.php:3
 msgctxt "Pattern title"
-msgid "Soins signature"
+msgid "Soins phares"
 msgstr ""
 
 #: patterns/soins-signature.php:6
 msgctxt "Pattern description"
-msgid "Cartes des prestations mises en avant, tenues à jour automatiquement."
+msgid "Prestations mises en avant, puis liste des autres soins, tenues à jour automatiquement."
 msgstr ""
 
 #: patterns/texte-photo.php:3
@@ -181,47 +178,43 @@ msgstr "Zoeken op de site"
 msgid "Rechercher"
 msgstr "Zoeken"
 
-#: single-prestations.php:16
-msgid "Demander une consultation"
-msgstr "Raadpleging aanvragen"
-
-#: single-prestations.php:39
+#: single-prestations.php:40
 msgid "Informations pratiques"
 msgstr "Praktische informatie"
 
-#: single-prestations.php:40
+#: single-prestations.php:41
 msgid "Précautions avant et après"
 msgstr "Voorzorgen voor en na"
 
-#: single-prestations.php:41
+#: single-prestations.php:42
 msgid "Contre-indications"
 msgstr "Tegenindicaties"
 
-#: single-prestations.php:44
+#: single-prestations.php:45
 msgid "Questions fréquentes"
 msgstr "Veelgestelde vragen"
 
-#: single-prestations.php:56
+#: single-prestations.php:57
 msgid "Durées et tarifs"
 msgstr "Duur en prijzen"
 
-#: single-prestations.php:56
+#: single-prestations.php:57
 msgid "Rendez-vous"
 msgstr "Afspraken"
 
-#: single-prestations.php:61
+#: single-prestations.php:62
 msgid "Les honoraires et les modalités vous sont communiqués par le médecin lors de la consultation."
 msgstr "De arts deelt de honoraria en praktische afspraken mee tijdens de raadpleging."
 
-#: single-prestations.php:67
+#: single-prestations.php:68
 msgid "Poser une question"
 msgstr "Stel een vraag"
 
-#: single-prestations.php:76
+#: single-prestations.php:77
 msgid "Galerie"
 msgstr "Galerij"
 
-#: single-prestations.php:84
+#: single-prestations.php:85
 msgid "À associer à ce soin"
 msgstr "Goed te combineren"
 

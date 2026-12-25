@@ -10,6 +10,10 @@ defined( 'ABSPATH' ) || exit;
 /** Champs, groupés par section : clé => [libellé, type, défaut, aide]. */
 function elysea_settings_fields(): array {
 	return array(
+		'Ouverture du centre'          => array(
+			'preopening'   => array( 'Ouverture prochaine', 'checkbox', 1, 'Coché : le site annonce l’ouverture, ne prend ni rendez-vous ni bon cadeau, et propose aux visiteurs d’être prévenus par e-mail. À décocher le jour de l’ouverture.' ),
+			'opening_date' => array( 'Date d’ouverture prévue', 'date', '', 'Facultatif. Seuls le mois et l’année sont affichés.' ),
+		),
 		'Identité et coordonnées'      => array(
 			'name'     => array( 'Nom du centre', 'text', "L'Écrin des Ardennes", '' ),
 			'street'   => array( 'Rue et numéro', 'text', '', 'Laissé vide : aucune adresse n’est affichée, seulement la ville.' ),
@@ -26,16 +30,32 @@ function elysea_settings_fields(): array {
 		'Horaires'                     => array(
 			'hours' => array( 'Ouverture', 'hours', array( 1 => '', 2 => '09:00-19:00', 3 => '09:00-19:00', 4 => '09:00-19:00', 5 => '09:00-19:00', 6 => '09:00-19:00', 7 => '09:00-19:00' ), 'Format 09:00-19:00. Vide : fermé.' ),
 		),
+		'Accès et accessibilité'       => array(
+			'access_fr' => array( 'Venir au centre (français)', 'textarea', '', 'Une information par ligne : parking, bus, nombre de marches, cabine accessible en fauteuil, toilettes adaptées… Vide : rien n’est affiché.' ),
+			'access_en' => array( 'Venir au centre (anglais)', 'textarea', '', '' ),
+			'access_nl' => array( 'Venir au centre (néerlandais)', 'textarea', '', '' ),
+		),
 		'Rendez-vous'                  => array(
 			'booking_mode'      => array( 'Système', 'select', 'request', '', array( 'request' => 'Demande de rendez-vous (intégré)', 'shortcode' => 'Extension, par shortcode (Amelia…)', 'external' => 'Lien externe (Planity, Treatwell…)' ) ),
 			'booking_shortcode' => array( 'Shortcode', 'text', '', 'Par exemple [ameliastepbooking]' ),
 			'booking_url'       => array( 'Lien externe', 'url', '', '' ),
+			'slots'             => array( 'Proposer des heures précises', 'checkbox', 1, 'Le visiteur choisit parmi les heures libres. Décoché : il indique seulement matin, après-midi ou fin de journée.' ),
+			'capacity'          => array( 'Professionnels disponibles en même temps', 'number', 1, 'Nombre de soins que l’équipe peut assurer au même moment, toutes prestations confondues.' ),
+			'buffer'            => array( 'Battement entre deux rendez-vous (minutes)', 'number', 15, 'Temps de rangement et de préparation, ajouté après chaque rendez-vous.' ),
+			'closures'          => array( 'Fermetures exceptionnelles', 'textarea', '', 'Une par ligne : 2027-12-25, ou une période 2027-08-01 2027-08-15.' ),
+			'reminder'          => array( 'Rappel par e-mail la veille', 'checkbox', 1, 'Envoyé au client pour chaque rendez-vous confirmé.' ),
 			'notify'            => array( 'Recevoir les demandes à', 'email', '', 'Vide : adresse de l’administrateur du site.' ),
 			'retention'         => array( 'Conservation des demandes (mois)', 'number', 12, 'Les demandes plus anciennes sont supprimées chaque jour. 0 : jamais.' ),
 			'page_booking'      => array( 'Page de réservation', 'page', 0, 'Version française ; les traductions sont retrouvées par Polylang.' ),
 			'page_contact'      => array( 'Page de contact', 'page', 0, '' ),
 			'page_prices'       => array( 'Page des tarifs', 'page', 0, '' ),
 			'page_services'     => array( 'Page des prestations', 'page', 0, '' ),
+			'page_guide'        => array( 'Page « Quel soin pour moi ? »', 'page', 0, '' ),
+		),
+		'Bons cadeaux'                 => array(
+			'vouchers'       => array( 'Accepter les demandes de bons cadeaux', 'checkbox', 1, 'Aucun paiement en ligne : vous encaissez à votre façon, puis vous émettez le bon depuis la demande.' ),
+			'voucher_months' => array( 'Durée de validité (mois)', 'number', 12, '' ),
+			'page_vouchers'  => array( 'Page des bons cadeaux', 'page', 0, '' ),
 		),
 		'Tarifs'                       => array(
 			'stock_photos' => array( 'Photos d’illustration', 'checkbox', 1, 'Affiche en bas de page que les photos ne montrent pas le centre. À décocher quand toutes les photos seront les vôtres.' ),
@@ -110,6 +130,12 @@ function elysea_sanitize_settings( $input ): array {
 						$clean[ $name ][ $day ] = preg_match( '/^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/', $slot ) ? $slot : '';
 					}
 					break;
+				case 'textarea':
+					$clean[ $name ] = sanitize_textarea_field( $value );
+					break;
+				case 'date':
+					$clean[ $name ] = preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $value ) ? $value : '';
+					break;
 				default:
 					$clean[ $name ] = sanitize_text_field( $value );
 			}
@@ -169,6 +195,9 @@ function elysea_settings_page(): void {
 					foreach ( $days as $day => $label ) {
 						printf( '<p><label style="display:inline-block;width:6rem" for="%1$s-%2$d">%3$s</label><input type="text" id="%1$s-%2$d" name="%4$s[%2$d]" value="%5$s" placeholder="Fermé"></p>', esc_attr( $id ), (int) $day, esc_html( $label ), esc_attr( $attr ), esc_attr( $value[ $day ] ?? '' ) );
 					}
+					break;
+				case 'textarea':
+					printf( '<textarea class="large-text" rows="4" id="%s" name="%s">%s</textarea>', esc_attr( $id ), esc_attr( $attr ), esc_textarea( (string) $value ) );
 					break;
 				default:
 					printf( '<input class="regular-text" type="%s" id="%s" name="%s" value="%s">', esc_attr( $field[1] ), esc_attr( $id ), esc_attr( $attr ), esc_attr( (string) $value ) );

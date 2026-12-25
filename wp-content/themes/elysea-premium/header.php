@@ -17,6 +17,7 @@ $elysea_booking = elysea_theme_booking();
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#contenu"><?php esc_html_e( 'Aller au contenu', 'elysea-premium' ); ?></a>
+<?php do_action( 'elysea_before_header' ); ?>
 <header class="site-header">
 	<div class="site-header__inner">
 		<?php elysea_logo(); ?>
@@ -37,7 +38,7 @@ $elysea_booking = elysea_theme_booking();
 			</nav>
 			<?php elysea_language_switcher(); ?>
 			<?php if ( $elysea_booking ) : ?>
-				<a class="button site-header__book" href="<?php echo esc_url( $elysea_booking ); ?>" data-track="booking_click"><?php esc_html_e( 'Prendre rendez-vous', 'elysea-premium' ); ?></a>
+				<a class="button site-header__book" href="<?php echo esc_url( $elysea_booking ); ?>" data-track="booking_click"><?php echo esc_html( function_exists( 'elysea_preopening' ) && elysea_preopening() ? __( 'Me prévenir', 'elysea-premium' ) : elysea_theme_booking_label() ); ?></a>
 			<?php endif; ?>
 		</div>
 	</div>

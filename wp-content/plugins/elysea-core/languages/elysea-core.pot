@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-24T22:03:18+00:00\n"
-"Project-Id-Version: Élyséa Core 1.0.0\n"
+"POT-Creation-Date: 2026-12-25T05:03:18+00:00\n"
+"Project-Id-Version: Élyséa Core 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/elysea-core\n"
 "X-Domain: elysea-core\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -25,132 +25,154 @@ msgid "Prestations, demandes de rendez-vous, avis, équipe, SEO, données struct
 msgstr ""
 
 #. translators: %s: nom de la prestation
-#: includes/blocks.php:73
+#: includes/blocks.php:77
 #, php-format
 msgid "Réserver : %s"
 msgstr ""
 
-#: includes/blocks.php:74
+#: includes/blocks.php:78
 msgid "Réserver"
 msgstr ""
 
-#: includes/blocks.php:120
+#: includes/blocks.php:131
+msgid "Aussi au centre"
+msgstr ""
+
+#: includes/blocks.php:139
+msgid "Laissez votre adresse : vous recevrez un seul e-mail, le jour où les rendez-vous ouvrent."
+msgstr ""
+
+#: includes/blocks.php:141
+msgid "Offrir un bon cadeau"
+msgstr ""
+
+#: includes/blocks.php:160
 msgid "Formule"
 msgstr ""
 
-#: includes/blocks.php:120
+#: includes/blocks.php:160
+#: includes/helpers.php:105
 msgid "Durée"
 msgstr ""
 
-#: includes/blocks.php:120
+#: includes/blocks.php:160
 msgid "Tarif"
 msgstr ""
 
-#: includes/blocks.php:129
+#: includes/blocks.php:169
 msgid "Tarifs en euros, TVA comprise."
 msgstr ""
 
-#: includes/blocks.php:130
+#: includes/blocks.php:170
 msgid "Tarifs indicatifs en euros, TVA comprise. Le montant exact vous est confirmé avant votre rendez-vous."
 msgstr ""
 
-#: includes/blocks.php:172
+#: includes/blocks.php:212
 msgid "Ils nous ont confié leur bien-être"
 msgstr ""
 
-#: includes/blocks.php:172
+#: includes/blocks.php:212
 msgid "Avis clients"
 msgstr ""
 
-#: includes/blocks.php:185
+#: includes/blocks.php:225
 msgid "Les professionnels du centre"
 msgstr ""
 
 #. translators: %s: numéro d'agrément
-#: includes/blocks.php:191
+#: includes/blocks.php:231
 #, php-format
 msgid "Numéro d’agrément : %s"
 msgstr ""
 
-#: includes/blocks.php:208
+#: includes/blocks.php:248
 msgid "Adresse"
 msgstr ""
 
-#: includes/blocks.php:215
-msgid "Horaires"
+#: includes/blocks.php:258
+msgid "Venir au centre"
 msgstr ""
 
-#: includes/blocks.php:217
+#: includes/blocks.php:261
 msgid "Plan d’accès"
 msgstr ""
 
-#: includes/blocks.php:217
+#: includes/blocks.php:261
 msgid "Afficher la carte transmet votre adresse IP à son fournisseur."
 msgstr ""
 
-#: includes/blocks.php:217
+#: includes/blocks.php:261
 msgid "Afficher la carte"
 msgstr ""
 
-#: includes/blocks.php:223
+#: includes/blocks.php:267
 msgid "À compléter avant la mise en ligne"
 msgstr ""
 
-#: includes/blocks.php:225
+#: includes/blocks.php:269
 msgid "Dénomination"
 msgstr ""
 
-#: includes/blocks.php:226
+#: includes/blocks.php:270
 msgid "Siège"
 msgstr ""
 
-#: includes/blocks.php:227
+#: includes/blocks.php:271
 msgid "Numéro d’entreprise"
 msgstr ""
 
-#: includes/blocks.php:228
+#: includes/blocks.php:272
 msgid "Numéro de TVA"
 msgstr ""
 
-#: includes/blocks.php:229
-#: includes/forms.php:160
+#: includes/blocks.php:273
+#: includes/forms.php:288
 msgid "E-mail"
 msgstr ""
 
-#: includes/blocks.php:230
-#: includes/forms.php:161
+#: includes/blocks.php:274
+#: includes/forms.php:302
 msgid "Téléphone"
 msgstr ""
 
-#: includes/blocks.php:231
+#: includes/blocks.php:275
 msgid "Hébergeur"
 msgstr ""
 
 #: includes/consent.php:23
+#: includes/forms.php:79
+msgid "Choisissez une heure."
+msgstr ""
+
+#: includes/consent.php:24
+msgid "Les heures n’ont pas pu être chargées. Réessayez, ou écrivez-nous."
+msgstr ""
+
+#: includes/consent.php:25
 msgid "Le centre est fermé ce jour-là. Choisissez un autre jour."
 msgstr ""
 
-#: includes/consent.php:35
+#: includes/consent.php:37
 msgid "Gestion des cookies"
 msgstr ""
 
-#: includes/consent.php:37
+#: includes/consent.php:39
 msgid "Nous aimerions mesurer la fréquentation du site pour l’améliorer. Ces cookies ne sont déposés qu’avec votre accord, modifiable à tout moment en bas de page."
 msgstr ""
 
-#: includes/consent.php:39
+#: includes/consent.php:41
 msgid "Accepter"
 msgstr ""
 
-#: includes/consent.php:40
+#: includes/consent.php:42
 msgid "Refuser"
 msgstr ""
 
-#: includes/consent.php:43
+#: includes/consent.php:45
 msgid "Ce site n’utilise que les cookies nécessaires à son fonctionnement. Il n’y a rien à régler."
 msgstr ""
 
-#: includes/consent.php:44
+#: includes/consent.php:46
 msgid "Fermer"
 msgstr ""
 
@@ -166,176 +188,489 @@ msgstr ""
 msgid "Fin de journée (16h – 19h)"
 msgstr ""
 
-#: includes/forms.php:59
-msgid "Le formulaire a expiré. Vérifiez vos informations, puis envoyez-le à nouveau."
-msgstr ""
-
 #: includes/forms.php:62
-msgid "Indiquez votre nom."
-msgstr ""
-
-#: includes/forms.php:65
-msgid "Indiquez une adresse e-mail valide, par exemple nom@domaine.be."
-msgstr ""
-
-#: includes/forms.php:68
-msgid "Indiquez un numéro de téléphone valide."
-msgstr ""
-
-#: includes/forms.php:73
 msgid "Choisissez une prestation."
 msgstr ""
 
-#: includes/forms.php:79
+#: includes/forms.php:68
 msgid "Choisissez un jour d’ouverture, à partir de demain."
 msgstr ""
 
-#: includes/forms.php:82
+#: includes/forms.php:81
+msgid "Cette heure n’est plus libre. Choisissez-en une autre."
+msgstr ""
+
+#: includes/forms.php:86
 msgid "Choisissez un moment de la journée."
 msgstr ""
 
-#: includes/forms.php:85
-msgid "Écrivez votre message (10 caractères minimum)."
+#: includes/forms.php:95
+msgid "Indiquez un montant entre 20 et 1 000 €."
 msgstr ""
 
-#: includes/forms.php:88
-msgid "Votre accord est nécessaire pour traiter votre demande."
+#: includes/forms.php:99
+msgid "Choisissez un montant ou un soin."
 msgstr ""
 
-#: includes/forms.php:97
-msgid "L’envoi n’a pas abouti. Patientez un instant, puis réessayez."
+#: includes/forms.php:136
+msgid "Le formulaire a expiré. Vérifiez vos informations, puis envoyez-le à nouveau."
 msgstr ""
 
-#: includes/forms.php:106
-msgid "Votre demande n’a pas pu être enregistrée. Réessayez dans quelques minutes."
-msgstr ""
-
-#: includes/forms.php:126
-msgid "Merci, nous avons bien reçu votre demande."
-msgstr ""
-
-#: includes/forms.php:126
-#: includes/requests.php:46
-msgid "Votre rendez-vous sera ferme dès que nous vous aurons confirmé l’horaire par e-mail ou par téléphone."
-msgstr ""
-
-#: includes/forms.php:126
-msgid "Nous vous répondrons à l’adresse indiquée."
-msgstr ""
-
-#: includes/forms.php:134
-msgid "Certaines informations sont à corriger. Elles sont signalées ci-dessous."
+#: includes/forms.php:139
+msgid "Indiquez votre nom."
 msgstr ""
 
 #: includes/forms.php:142
-msgid "Choisir une prestation"
+msgid "Indiquez une adresse e-mail valide, par exemple nom@domaine.be."
 msgstr ""
 
-#: includes/forms.php:146
-msgid "Prestation souhaitée"
+#: includes/forms.php:145
+msgid "Indiquez un numéro de téléphone valide."
 msgstr ""
 
-#: includes/forms.php:151
-msgid "Jour souhaité"
+#: includes/forms.php:148
+msgid "Écrivez votre message (10 caractères minimum)."
 msgstr ""
 
-#: includes/forms.php:152
-msgid "Choisir"
-msgstr ""
-
-#: includes/forms.php:156
-msgid "Moment de la journée"
-msgstr ""
-
-#: includes/forms.php:159
-msgid "Nom et prénom"
-msgstr ""
-
-#: includes/forms.php:161
-msgid "Téléphone (facultatif)"
-msgstr ""
-
-#: includes/forms.php:164
-msgid "Précisions (facultatif)"
-msgstr ""
-
-#: includes/forms.php:164
-msgid "Message"
+#: includes/forms.php:154
+msgid "Votre accord est nécessaire pour traiter votre demande."
 msgstr ""
 
 #: includes/forms.php:167
-msgid "N’indiquez aucune information de santé ici : nous en parlerons de vive voix."
+msgid "L’envoi n’a pas abouti. Patientez un instant, puis réessayez."
 msgstr ""
 
-#: includes/forms.php:169
-msgid "Cette demande concerne une consultation avec un médecin. Votre situation de santé sera abordée uniquement pendant cette consultation."
+#: includes/forms.php:175
+msgid "Votre demande n’a pas pu être enregistrée. Réessayez dans quelques minutes."
 msgstr ""
 
-#: includes/forms.php:173
+#: includes/forms.php:207
+#: includes/forms.php:252
+msgid "Choisir"
+msgstr ""
+
+#: includes/forms.php:209
+msgid "Un montant au choix"
+msgstr ""
+
+#: includes/forms.php:239
+msgid "Prestation souhaitée"
+msgstr ""
+
+#: includes/forms.php:242
+msgid "Jour souhaité"
+msgstr ""
+
+#: includes/forms.php:248
+msgid "Heure"
+msgstr ""
+
+#: includes/forms.php:250
+msgid "Voir les heures libres"
+msgstr ""
+
+#: includes/forms.php:256
+msgid "Moment de la journée"
+msgstr ""
+
+#: includes/forms.php:261
 msgid "J’accepte que ces informations servent à traiter ma demande."
 msgstr ""
 
-#: includes/forms.php:178
+#: includes/forms.php:264
+msgid "Votre rendez-vous sera ferme dès que nous vous aurons confirmé l’horaire par e-mail ou par téléphone."
+msgstr ""
+
+#: includes/forms.php:264
 msgid "Envoyer ma demande"
 msgstr ""
 
-#: includes/forms.php:178
+#: includes/forms.php:266
+msgid "Rien n’est encore payé. Nous vous écrivons pour convenir du règlement, puis vous recevez le bon par e-mail."
+msgstr ""
+
+#: includes/forms.php:266
+msgid "Demander ce bon cadeau"
+msgstr ""
+
+#: includes/forms.php:268
+msgid "Vous recevrez un e-mail quand les rendez-vous seront ouverts."
+msgstr ""
+
+#: includes/forms.php:268
+msgid "Me prévenir"
+msgstr ""
+
+#: includes/forms.php:268
+msgid "J’accepte de recevoir un e-mail à l’ouverture du centre. Mon adresse ne servira à rien d’autre."
+msgstr ""
+
+#: includes/forms.php:270
+msgid "Nous vous répondrons à l’adresse indiquée."
+msgstr ""
+
+#: includes/forms.php:270
 msgid "Envoyer le message"
 msgstr ""
 
-#: includes/forms.php:184
+#: includes/forms.php:277
+msgid "Merci, nous avons bien reçu votre demande."
+msgstr ""
+
+#: includes/forms.php:285
+msgid "Certaines informations sont à corriger. Elles sont signalées ci-dessous."
+msgstr ""
+
+#: includes/forms.php:296
+msgid "Que voulez-vous offrir ?"
+msgstr ""
+
+#: includes/forms.php:298
+msgid "Montant en euros, si vous offrez un montant"
+msgstr ""
+
+#: includes/forms.php:299
+msgid "Prénom de la personne à qui vous l’offrez (facultatif)"
+msgstr ""
+
+#: includes/forms.php:301
+msgid "Votre nom, tel qu’il figurera sur le bon"
+msgstr ""
+
+#: includes/forms.php:301
+msgid "Nom et prénom"
+msgstr ""
+
+#: includes/forms.php:302
+msgid "Téléphone (facultatif)"
+msgstr ""
+
+#: includes/forms.php:304
+msgid "Précisions (facultatif)"
+msgstr ""
+
+#: includes/forms.php:304
+msgid "Message"
+msgstr ""
+
+#: includes/forms.php:304
+msgid "Votre mot sur le bon (facultatif)"
+msgstr ""
+
+#: includes/forms.php:307
+msgid "N’indiquez aucune information de santé ici : nous en parlerons de vive voix."
+msgstr ""
+
+#: includes/forms.php:309
+msgid "Cette demande concerne une consultation avec un médecin. Votre situation de santé sera abordée uniquement pendant cette consultation."
+msgstr ""
+
+#: includes/forms.php:330
+msgid "Les bons cadeaux seront disponibles à l’ouverture du centre."
+msgstr ""
+
+#: includes/forms.php:332
+msgid "Les bons cadeaux ne sont pas disponibles pour le moment."
+msgstr ""
+
+#: includes/forms.php:341
+#: includes/opening.php:31
 msgid "Prendre rendez-vous"
 msgstr ""
 
-#: includes/helpers.php:48
+#: includes/guide.php:13
+msgid "De quoi avez-vous envie ?"
+msgstr ""
+
+#: includes/guide.php:15
+msgid "Un teint frais et reposé"
+msgstr ""
+
+#: includes/guide.php:16
+msgid "Une peau plus lisse"
+msgstr ""
+
+#: includes/guide.php:17
+msgid "Moins de poils"
+msgstr ""
+
+#: includes/guide.php:18
+msgid "Me détendre"
+msgstr ""
+
+#: includes/guide.php:22
+msgid "Qu’est-ce qui compte le plus ?"
+msgstr ""
+
+#: includes/guide.php:24
+msgid "Un effet dès la première séance"
+msgstr ""
+
+#: includes/guide.php:25
+msgid "Un effet plus durable, en plusieurs séances"
+msgstr ""
+
+#: includes/guide.php:26
+msgid "Un vrai moment pour moi"
+msgstr ""
+
+#: includes/guide.php:30
+msgid "Combien de temps avez-vous ?"
+msgstr ""
+
+#: includes/guide.php:32
+msgid "Une demi-heure"
+msgstr ""
+
+#: includes/guide.php:33
+msgid "Une heure"
+msgstr ""
+
+#: includes/guide.php:34
+msgid "Plus d’une heure"
+msgstr ""
+
+#: includes/guide.php:79
+msgid "Aucun soin ne correspond exactement. Écrivez-nous, nous vous conseillerons."
+msgstr ""
+
+#: includes/guide.php:87
+msgid "Autre possibilité"
+msgstr ""
+
+#: includes/guide.php:92
+msgid "Notre conseil"
+msgstr ""
+
+#: includes/guide.php:94
+msgid "Ce soin demande un peu plus de temps que prévu."
+msgstr ""
+
+#: includes/guide.php:96
+msgid "Lire la fiche du soin"
+msgstr ""
+
+#: includes/guide.php:98
+msgid "Ce conseil ne tient pas compte de votre santé. Lisez les contre-indications sur la fiche du soin ; nous en parlons ensemble avant de commencer."
+msgstr ""
+
+#: includes/guide.php:108
+msgid "Trois questions, et nous vous proposons un soin."
+msgstr ""
+
+#: includes/guide.php:125
+msgid "Mettre à jour le conseil"
+msgstr ""
+
+#: includes/guide.php:125
+msgid "Voir le soin conseillé"
+msgstr ""
+
+#: includes/helpers.php:59
 msgid "Sur demande"
 msgstr ""
 
-#: includes/helpers.php:51
+#: includes/helpers.php:62
 msgid "Offert"
 msgstr ""
 
 #. translators: %s: prix
-#: includes/helpers.php:77
+#: includes/helpers.php:87
 #, php-format
 msgid "À partir de %s"
 msgstr ""
 
-#: includes/helpers.php:156
+#: includes/helpers.php:106
+msgid "Sensation"
+msgstr ""
+
+#: includes/helpers.php:107
+msgid "Après le soin"
+msgstr ""
+
+#: includes/helpers.php:108
+msgid "Séances"
+msgstr ""
+
+#: includes/helpers.php:187
 msgid "Fermé"
 msgstr ""
 
+#. translators: 1: ville, 2: mois et année
+#: includes/opening.php:20
+#, php-format
+msgid "Ouverture à %1$s en %2$s"
+msgstr ""
+
+#. translators: %s: ville
+#: includes/opening.php:23
+#, php-format
+msgid "Ouverture prochaine à %s"
+msgstr ""
+
+#: includes/opening.php:29
+msgid "Être prévenu de l’ouverture"
+msgstr ""
+
+#: includes/opening.php:31
+msgid "Demander une consultation"
+msgstr ""
+
+#: includes/opening.php:35
+msgid "Horaires prévus"
+msgstr ""
+
+#: includes/opening.php:35
+msgid "Horaires"
+msgstr ""
+
+#: includes/opening.php:60
+msgid "Le centre se prépare. Laissez votre adresse : vous recevrez un seul e-mail, le jour où les rendez-vous ouvrent."
+msgstr ""
+
+#. translators: 1: date, 2: heure
+#: includes/requests.php:58
+#, php-format
+msgid "%1$s à %2$s"
+msgstr ""
+
 #. translators: %s: nom de la personne
-#: includes/requests.php:43
-#: includes/requests.php:182
+#: includes/requests.php:65
 #, php-format
 msgid "Bonjour %s,"
 msgstr ""
 
+#. translators: %s: adresse de la page de contact
+#: includes/requests.php:71
+#, php-format
+msgid "Une question, un changement ? %s"
+msgstr ""
+
 #. translators: 1: prestation, 2: date
-#: includes/requests.php:46
+#: includes/requests.php:97
 #, php-format
 msgid "Nous avons bien reçu votre demande : %1$s, le %2$s."
 msgstr ""
 
-#: includes/requests.php:48
+#. translators: %s: valeur du bon
+#: includes/requests.php:101
+#, php-format
+msgid "Nous avons bien reçu votre demande de bon cadeau : %s."
+msgstr ""
+
+#: includes/requests.php:104
+msgid "Votre inscription est enregistrée"
+msgstr ""
+
+#: includes/requests.php:104
+msgid "Pour ne plus figurer sur cette liste, écrivez-nous."
+msgstr ""
+
+#: includes/requests.php:106
 msgid "Nous avons bien reçu votre message et vous répondrons dès que possible."
 msgstr ""
 
-#: includes/requests.php:50
+#: includes/requests.php:108
 msgid "Nous avons bien reçu votre demande"
 msgstr ""
 
-#. translators: 1: prestation, 2: date, 3: heure
-#: includes/requests.php:184
-#, php-format
-msgid "Votre rendez-vous est confirmé : %1$s, le %2$s à %3$s."
+#: includes/requests.php:245
+msgid "Votre bon cadeau"
 msgstr ""
 
-#: includes/requests.php:186
+#. translators: 1: valeur, 2: date, 3: adresse
+#: includes/requests.php:247
+#, php-format
+msgid "Merci. Voici votre bon cadeau (%1$s), valable jusqu’au %2$s. Ouvrez ce lien pour l’imprimer ou le transférer : %3$s"
+msgstr ""
+
+#: includes/requests.php:278
 msgid "Votre rendez-vous est confirmé"
+msgstr ""
+
+#. translators: 1: prestation, 2: date et heure
+#: includes/requests.php:280
+#, php-format
+msgid "Votre rendez-vous est confirmé : %1$s, le %2$s."
+msgstr ""
+
+#: includes/requests.php:389
+msgid "Rappel de votre rendez-vous"
+msgstr ""
+
+#. translators: 1: prestation, 2: date et heure
+#: includes/requests.php:391
+#, php-format
+msgid "Nous vous attendons bientôt : %1$s, le %2$s."
 msgstr ""
 
 #: includes/schema.php:13
 msgid "Accueil"
+msgstr ""
+
+#: includes/seo.php:32
+msgid "Soins du visage, épilation laser, massages, sauna et jacuzzi. Laissez votre e-mail pour être prévenu."
+msgstr ""
+
+#: includes/slots.php:135
+msgid "Choisissez un soin et un jour pour voir les heures libres."
+msgstr ""
+
+#: includes/slots.php:140
+msgid "Il n’y a plus d’heure libre ce jour-là."
+msgstr ""
+
+#. translators: %s: date
+#: includes/slots.php:143
+#, php-format
+msgid "Prochain jour disponible : %s."
+msgstr ""
+
+#: includes/slots.php:143
+msgid "Voir ce jour"
+msgstr ""
+
+#: includes/vouchers.php:65
+msgid "Ce bon cadeau est introuvable. Vérifiez le lien reçu par e-mail."
+msgstr ""
+
+#: includes/vouchers.php:80
+#: includes/vouchers.php:88
+msgid "Bon cadeau"
+msgstr ""
+
+#: includes/vouchers.php:90
+msgid "Ce bon a déjà été utilisé."
+msgstr ""
+
+#: includes/vouchers.php:90
+msgid "Ce bon n’est plus valable."
+msgstr ""
+
+#. translators: %s: nom
+#: includes/vouchers.php:95
+#, php-format
+msgid "Pour %s"
+msgstr ""
+
+#. translators: %s: nom
+#: includes/vouchers.php:101
+#, php-format
+msgid "De la part de %s"
+msgstr ""
+
+#: includes/vouchers.php:103
+msgid "Code"
+msgstr ""
+
+#: includes/vouchers.php:104
+msgid "Valable jusqu’au"
+msgstr ""
+
+#: includes/vouchers.php:106
+msgid "À présenter lors du rendez-vous."
+msgstr ""
+
+#: includes/vouchers.php:108
+msgid "Imprimer"
 msgstr ""

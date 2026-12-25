@@ -59,19 +59,64 @@
 	if (viewed) track(viewed.dataset.trackView);
 
 	document.querySelectorAll('[data-form]').forEach((form) => {
-		const service = form.elements.soin;
+		const { soin: service, date } = form.elements;
+		const slots = form.querySelector('[data-slots]');
+		const moment = form.querySelector('[data-moment]');
+		const amount = form.querySelector('[data-amount]');
+		const toggle = (box, on) => { if (box) { box.hidden = !on; if ('disabled' in box) box.disabled = !on; } };
+
+		// Heures libres : rechargées à chaque changement de soin ou de jour. La dernière demande l'emporte.
+		let last = 0;
+		const loadSlots = async () => {
+			if (!slots || slots.disabled) return;
+			const list = slots.querySelector('[data-slots-list]');
+			const [id, option = 0] = service.value.split(':');
+			const chosen = form.querySelector('[name=heure]:checked')?.value;
+			const request = ++last;
+			if (!id || !date.value) return;
+			slots.setAttribute('aria-busy', 'true');
+			try {
+				const url = new URL(slots.dataset.slots);
+				Object.entries({ soin: id, formule: option, date: date.value }).forEach(([key, value]) => url.searchParams.set(key, value));
+				const response = await fetch(url);
+				if (!response.ok) throw new Error(response.status);
+				const { html } = await response.json();
+				if (request !== last) return;
+				list.innerHTML = html;
+				const same = list.querySelector(`[value="${chosen}"]`);
+				if (same) same.checked = true;
+				document.getElementById('e-heure').textContent = '';
+			} catch {
+				if (request === last) list.textContent = config.full;
+			}
+			if (request === last) slots.removeAttribute('aria-busy');
+		};
 		const update = () => {
 			const medical = service.selectedOptions[0]?.hasAttribute('data-medical') || false;
-			form.querySelector('[data-free-text]').hidden = medical;
-			form.querySelector('[data-medical-text]').hidden = !medical;
+			if (form.dataset.form === 'rdv') {
+				form.querySelector('[data-free-text]').hidden = medical;
+				form.querySelector('[data-medical-text]').hidden = !medical;
+				toggle(slots, !medical);
+				toggle(moment, medical || !slots);
+			}
+			if (amount) amount.hidden = service.value !== 'montant';
 		};
-		if (service) { service.addEventListener('change', update); update(); }
+		if (service) {
+			update();
+			service.addEventListener('change', () => { update(); loadSlots(); });
+			date?.addEventListener('change', loadSlots);
+			if (!form.querySelector('.form__alert')) loadSlots();
+		}
+		slots?.addEventListener('click', (event) => {
+			const day = event.target.closest('[data-day]')?.dataset.day;
+			if (day) { date.value = day; date.dispatchEvent(new Event('change', { bubbles: true })); date.focus(); }
+		});
 
 		const showError = (field, message) => {
 			const target = document.getElementById(`e-${field.name}`);
 			if (target) target.textContent = message;
-			field.toggleAttribute('aria-invalid', Boolean(message));
 			if (message) field.setAttribute('aria-invalid', 'true');
+			else field.removeAttribute('aria-invalid');
 			field.closest('.field')?.classList.toggle('field--error', Boolean(message));
 		};
 		const check = (field) => {
@@ -82,14 +127,18 @@
 			showError(field, field.validationMessage);
 			return field.validity.valid;
 		};
-		const fields = [...form.elements].filter((field) => field.name && field.type !== 'hidden' && field.type !== 'submit' && field.name !== 'site_web');
-		fields.forEach((field) => field.addEventListener('change', () => check(field)));
+		// Champs relus à chaque fois : les heures proposées changent. Un champ masqué n'est pas contrôlé.
+		const active = (field) => field.name && !['hidden', 'submit'].includes(field.type) && field.tagName !== 'FIELDSET' && field.name !== 'site_web' && !field.matches(':disabled') && !field.closest('[hidden]');
+		form.addEventListener('change', ({ target }) => { if (active(target)) check(target); });
 		form.addEventListener('submit', (event) => {
-			const invalid = fields.filter((field) => !check(field));
-			if (invalid.length) { event.preventDefault(); invalid[0].focus(); return; }
-			form.querySelector('[type=submit]').disabled = true;
+			const invalid = [...form.elements].filter((field) => active(field) && !check(field));
+			const empty = slots && !slots.disabled && !form.querySelector('[name=heure]');
+			if (empty) document.getElementById('e-heure').textContent = config.hour;
+			if (invalid.length || empty) { event.preventDefault(); (invalid[0] || date).focus(); return; }
+			form.querySelector('[type=submit]:not([name])').disabled = true;
 		});
 		form.querySelector('.form__alert')?.focus();
 	});
+	document.getElementById('resultat')?.focus();
 	window.addEventListener('pageshow', () => document.querySelectorAll('form [type=submit]:disabled').forEach((button) => { button.disabled = false; }));
 })();

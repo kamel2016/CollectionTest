@@ -23,6 +23,10 @@ function elysea_blocks(): array {
 		'medical'     => array( 'title' => 'Médecine esthétique (si publiée)', 'attributes' => array( 'heading' => $text(), 'text' => $text() ) ),
 		'avis'        => array( 'title' => 'Avis clients', 'attributes' => array( 'heading' => $text() ) ),
 		'equipe'      => array( 'title' => 'Équipe', 'attributes' => array( 'heading' => $text() ) ),
+		'signatures'  => array( 'title' => 'Soins phares en grand, puis liste des autres soins', 'attributes' => array( 'heading' => $text( '' ) ) ),
+		'appel'       => array( 'title' => 'Appel à prendre rendez-vous', 'attributes' => array( 'heading' => $text(), 'text' => $text() ) ),
+		'guide'       => array( 'title' => 'Quel soin pour moi ?', 'attributes' => array( 'compact' => array( 'type' => 'boolean', 'default' => false ), 'heading' => $text() ) ),
+		'bon'         => array( 'title' => 'Demande de bon cadeau', 'attributes' => array() ),
 		'rdv'         => array( 'title' => 'Prise de rendez-vous', 'attributes' => array() ),
 		'contact'     => array( 'title' => 'Formulaire de contact', 'attributes' => array() ),
 		'coordonnees' => array( 'title' => 'Coordonnées, horaires et plan', 'attributes' => array() ),
@@ -68,7 +72,7 @@ function elysea_card( WP_Post $post, string $heading = 'h3' ): string {
 	if ( $summary ) {
 		$html .= '<p class="soin-card__meta">' . esc_html( $summary ) . '</p>';
 	}
-	if ( ! elysea_is_medical( $post->ID ) && elysea_booking_url( $post->ID ) ) {
+	if ( ! elysea_preopening() && ! elysea_is_medical( $post->ID ) && elysea_booking_url( $post->ID ) ) {
 		/* translators: %s: nom de la prestation */
 		$label = sprintf( __( 'Réserver : %s', 'elysea-core' ), get_the_title( $post ) );
 		$html .= sprintf( '<a class="link soin-card__book" href="%s" data-track="booking_click" aria-label="%s">%s</a>', esc_url( elysea_booking_url( $post->ID ) ), esc_attr( $label ), esc_html__( 'Réserver', 'elysea-core' ) );
@@ -100,6 +104,42 @@ function elysea_block_prestations( array $a ): string {
 		$posts = array_filter( $posts, static fn( $post ) => ! elysea_is_medical( $post->ID ) );
 	}
 	return elysea_wrap( 'elysea-prestations', elysea_cards( array_values( $posts ) ), $a );
+}
+
+/** Soins mis en avant, en grand ; les autres dans une liste simple. */
+function elysea_block_signatures( array $a ): string {
+	$main = array();
+	$rest = '';
+	foreach ( elysea_services() as $post ) {
+		if ( elysea_is_medical( $post->ID ) ) {
+			continue;
+		}
+		$link  = '<a href="' . esc_url( get_permalink( $post ) ) . '">' . esc_html( get_the_title( $post ) ) . '</a>';
+		$facts = esc_html( elysea_summary( $post->ID ) );
+		if ( elysea_meta( $post->ID, 'featured' ) ) {
+			$image  = get_the_post_thumbnail( $post, 'large', array( 'sizes' => '(min-width: 900px) 600px, 128px', 'loading' => 'lazy' ) );
+			$main[] = '<li><div class="vitrine__image">' . $image . '</div><div><h3>' . $link . '</h3><p>' . esc_html( get_the_excerpt( $post ) ) . '</p><p class="soin-card__meta">' . $facts . '</p></div></li>';
+		} else {
+			$rest .= '<li>' . $link . '<span>' . $facts . '</span></li>';
+		}
+	}
+	if ( ! $main && ! $rest ) {
+		return '';
+	}
+	$html  = empty( $a['heading'] ) ? '' : '<h2>' . esc_html( $a['heading'] ) . '</h2>';
+	$html .= $main ? '<ul class="vitrine">' . implode( '', $main ) . '</ul>' : '';
+	$html .= $rest ? '<div class="aussi"><h3>' . esc_html__( 'Aussi au centre', 'elysea-core' ) . '</h3><ul>' . $rest . '</ul></div>' : '';
+	return elysea_wrap( 'signatures', $html, $a );
+}
+
+/** Dernière section de l'accueil : rendez-vous, ou inscription à l'annonce avant l'ouverture. */
+function elysea_block_appel( array $a ): string {
+	$soon = elysea_preopening();
+	$gift = elysea_opt( 'vouchers' ) && ! $soon ? elysea_page_url( 'vouchers' ) : '';
+	$html = '<h2>' . esc_html( $soon ? elysea_opening_text() : $a['heading'] ?? '' ) . '</h2><p>' . esc_html( $soon ? __( 'Laissez votre adresse : vous recevrez un seul e-mail, le jour où les rendez-vous ouvrent.', 'elysea-core' ) : $a['text'] ?? '' ) . '</p><p class="actions">';
+	$html .= elysea_booking_url() ? '<a class="button" href="' . esc_url( elysea_booking_url() ) . '" data-track="booking_click">' . esc_html( elysea_booking_label() ) . '</a>' : '';
+	$html .= $gift ? '<a class="button button--ghost" href="' . esc_url( $gift ) . '">' . esc_html__( 'Offrir un bon cadeau', 'elysea-core' ) . '</a>' : '';
+	return elysea_wrap( 'home-section cta', $html . '</p>', $a );
 }
 
 function elysea_block_liens( array $a ): string {
@@ -212,7 +252,11 @@ function elysea_block_coordonnees( array $a ): string {
 	if ( elysea_opt( 'email' ) ) {
 		$html .= '<p><a class="link" href="mailto:' . esc_attr( antispambot( elysea_opt( 'email' ) ) ) . '">' . esc_html( antispambot( elysea_opt( 'email' ) ) ) . '</a></p>';
 	}
-	$html .= '</div><div><h2>' . esc_html__( 'Horaires', 'elysea-core' ) . '</h2>' . elysea_hours_table() . '</div></div>';
+	$html .= '</div><div><h2>' . esc_html( elysea_hours_title() ) . '</h2>' . elysea_hours_table() . '</div></div>';
+	$access = array_filter( array_map( 'trim', explode( "\n", (string) elysea_opt( 'access_' . elysea_lang() ) ) ) );
+	if ( $access ) {
+		$html .= '<div class="acces"><h2>' . esc_html__( 'Venir au centre', 'elysea-core' ) . '</h2><ul class="lines"><li>' . implode( '</li><li>', array_map( 'esc_html', $access ) ) . '</li></ul></div>';
+	}
 	if ( elysea_opt( 'map_url' ) ) {
 		$html .= '<div class="map" data-map="' . esc_url( elysea_opt( 'map_url' ) ) . '" data-title="' . esc_attr__( 'Plan d’accès', 'elysea-core' ) . '"><p>' . esc_html__( 'Afficher la carte transmet votre adresse IP à son fournisseur.', 'elysea-core' ) . '</p><button type="button" class="button button--ghost">' . esc_html__( 'Afficher la carte', 'elysea-core' ) . '</button></div>';
 	}

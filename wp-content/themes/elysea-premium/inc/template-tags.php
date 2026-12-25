@@ -19,6 +19,11 @@ function elysea_theme_booking( int $post_id = 0 ): string {
 	return function_exists( 'elysea_booking_url' ) ? elysea_booking_url( $post_id ) : '';
 }
 
+/** Libellé du bouton de rendez-vous, selon le soin et l'ouverture du centre. */
+function elysea_theme_booking_label( int $post_id = 0 ): string {
+	return function_exists( 'elysea_booking_label' ) ? elysea_booking_label( $post_id ) : __( 'Prendre rendez-vous', 'elysea-premium' );
+}
+
 function elysea_theme_home(): string {
 	return function_exists( 'pll_home_url' ) ? (string) pll_home_url() : home_url( '/' );
 }

@@ -11,9 +11,10 @@
 1. Installez WordPress, puis suivez l'installation du `README.md`.
 2. Remplissez Réglages › Centre esthétique.
 3. Traitez la liste « À fournir » de `PROJECT_BRIEF.md`.
-4. Envoyez une vraie demande et confirmez-la. Vérifiez les trois e-mails : le vôtre, l'accusé de réception, la confirmation.
-5. Gardez la case « Demander aux moteurs de recherche de ne pas indexer ce site » cochée pendant les essais, puis **décochez-la à l'ouverture** (Réglages › Lecture).
+4. Inscrivez votre adresse sur « Être prévenu de l'ouverture » et vérifiez que l'e-mail arrive.
+5. Gardez la case « Demander aux moteurs de recherche de ne pas indexer ce site » cochée pendant les essais (Réglages › Lecture). Décochez-la dès que le site peut être vu, même avant l'ouverture du centre.
 6. Soumettez `/wp-sitemap.xml` à Google Search Console et Bing Webmaster Tools.
+7. Le jour de l'ouverture, suivez la liste du `ADMIN_GUIDE.md`.
 
 ## Sécurité
 
@@ -28,10 +29,10 @@ Prévoyez aussi un mot de passe unique et la double authentification pour chaque
 
 ## Cache
 
-Excluez les pages de réservation et de contact du cache de page, dans les trois langues : elles contiennent un jeton de sécurité. Mettez en cache long les fichiers `css`, `js`, `woff2` et `webp`.
+Excluez du cache de page la réservation, le contact, les bons cadeaux et les adresses contenant `?bon=`, dans les trois langues : elles contiennent un jeton de sécurité ou un bon. Excluez aussi `/wp-json/elysea/`, qui donne les heures libres. Mettez en cache long les fichiers `css`, `js`, `woff2` et `webp`.
 
 La limite d'envois du formulaire repose sur l'adresse IP. Derrière un proxy comme Cloudflare, demandez à l'hébergeur de transmettre l'adresse réelle du visiteur.
 
 ## Tâches planifiées
 
-La suppression des anciennes demandes utilise WP-Cron, déclenché par les visites. Sur un site peu visité, faites appeler `wp-cron.php` par une tâche du serveur.
+Les rappels de rendez-vous et la suppression des anciennes demandes utilisent WP-Cron, déclenché par les visites. **Une tâche du serveur est nécessaire pour des rappels à l'heure** : faites appeler `wp-cron.php` toutes les 15 minutes, puis ajoutez `define( 'DISABLE_WP_CRON', true );` dans `wp-config.php`.

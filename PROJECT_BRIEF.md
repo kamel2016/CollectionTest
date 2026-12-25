@@ -1,6 +1,8 @@
 # L'Écrin des Ardennes : brief du projet
 
-Mis à jour le 24 décembre 2026.
+Mis à jour le 25 décembre 2026.
+
+**État :** projet en montage, sans locaux ni équipe. Le site est en mode « Ouverture prochaine ». Adresse, photos, équipe et avis seront ajoutés à l'ouverture.
 
 ## Décisions du client
 
@@ -13,7 +15,8 @@ Mis à jour le 24 décembre 2026.
 | Équipe | Une associée esthéticienne ; un médecin pour le botox et les actes de sa profession |
 | Style | « Un peu chic », direction confiée à l'agence |
 | Palette | Palette proposée conservée |
-| Réservation | Demande de rendez-vous, sans acompte |
+| Réservation | Heures libres affichées par le site, confirmation par le centre, sans acompte |
+| Bons cadeaux | Sur demande, réglés hors du site |
 | WhatsApp | Bouton masqué au départ |
 | Priorités | Hydrafacial, épilation laser, massages, spa |
 | Domaine, hébergement | À créer |
@@ -88,6 +91,9 @@ Conséquence sur le site : médecine esthétique, microneedling, Plasma Pen et l
 - [ ] Validation des contre-indications et consignes de chaque soin
 - [ ] Spa : capacité, privatisation, âge minimum, permis et contrôle de l'eau
 - [ ] Hygiène et déroulement décrits sur le site : conformes à votre pratique réelle
+- [ ] Nombre de cabines et de professionnels, battement entre deux soins
+- [ ] Accès au centre : parking, entrée, toilettes adaptées
+- [ ] Conditions des bons cadeaux : validité, remboursement
 - [ ] Relecture de l'anglais et du néerlandais
 - [ ] Photos réelles du centre
 - [ ] Avis clients authentiques, avec accord écrit

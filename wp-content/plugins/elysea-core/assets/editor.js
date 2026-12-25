@@ -1,6 +1,6 @@
 (({ blocks, element, components, blockEditor, serverSideRender }) => {
 	const el = element.createElement;
-	const labels = { category: 'Catégories (identifiants séparés par des virgules)', featured: 'Soins signature uniquement', limit: 'Nombre maximum (0 : tous)', heading: 'Titre', text: 'Texte' };
+	const labels = { category: 'Catégories (identifiants séparés par des virgules)', featured: 'Soins signature uniquement', limit: 'Nombre maximum (0 : tous)', compact: 'Première question seulement, sous forme de liens', heading: 'Titre', text: 'Texte' };
 	window.elyseaBlocks.forEach(({ name, title, attributes }) => {
 		blocks.registerBlockType(name, {
 			apiVersion: 3, title, attributes, category: 'widgets', icon: 'heart',

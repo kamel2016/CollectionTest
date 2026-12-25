@@ -13,7 +13,7 @@ while ( have_posts() ) :
 	$elysea_medical = $elysea_ready && elysea_is_medical( $elysea_id );
 	$elysea_booking = elysea_theme_booking( $elysea_id );
 	$elysea_prices  = $elysea_ready ? elysea_price_table( $elysea_id ) : '';
-	$elysea_label   = $elysea_medical ? __( 'Demander une consultation', 'elysea-premium' ) : __( 'Prendre rendez-vous', 'elysea-premium' );
+	$elysea_label   = elysea_theme_booking_label( $elysea_id );
 
 	add_action(
 		'elysea_page_header',
@@ -30,6 +30,7 @@ while ( have_posts() ) :
 		}
 	);
 	elysea_page_header( get_the_title(), has_excerpt() ? get_the_excerpt() : '', (int) get_post_thumbnail_id() );
+	echo $elysea_ready ? elysea_overview( $elysea_id ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput
 	?>
 	<article class="soin">
 		<div class="soin__main">

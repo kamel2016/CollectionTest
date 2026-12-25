@@ -34,13 +34,15 @@ Les deux teintes foncées complètent la palette du client : le doré et le taup
 - Pas de sur-titres, de majuscules décoratives ni de flèches dans les boutons.
 - Angles droits partout. Pas d'ombre portée.
 - Une seule animation au chargement : l'ouverture de la photo d'accueil. Elle est désactivée si le visiteur préfère moins de mouvement.
-- Un bouton dit ce qu'il fait, avec les mêmes mots partout : « Prendre rendez-vous ».
+- Un bouton dit ce qu'il fait, avec les mêmes mots partout : « Prendre rendez-vous », ou « Être prévenu de l'ouverture » avant l'ouverture.
+- Les largeurs de bascule sont en `em` : la mise en page suit aussi la taille de texte choisie par le visiteur. Le menu complet apparaît à partir de 80em (1280 px).
 
 ## Composants
 
 | Composant | Où | Fichier |
 |---|---|---|
 | Bannière, texte et photo, soins signature, questions, appel | Compositions de l'éditeur | `patterns/` |
+| Soins phares, guide, heures libres, bon cadeau, résumé du soin | Accueil, fiches, réservation | plugin, `blocks.php`, `guide.php`, `slots.php`, `vouchers.php` |
 | Carte de soin, tarifs, avis, équipe, coordonnées, formulaires | Blocs « Élyséa » | plugin, `includes/blocks.php` |
 | En-tête, menu, pied de page, barre mobile | Toutes les pages | `header.php`, `footer.php` |
 

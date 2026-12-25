@@ -15,12 +15,12 @@ Les pages Pexels n'étaient pas ouvrables depuis l'environnement de développeme
 | `epilation.webp` | Page Épilation | Kerim Eveyik | [16032366](https://www.pexels.com/photo/laser-hair-removal-in-close-up-16032366/) |
 | `cire.webp` | Épilation à la cire | Tima Miroshnichenko | [6763116](https://www.pexels.com/photo/person-with-white-and-pink-socks-6763116/) |
 | `massage.webp` | Massages | kaboompics.com | [6629555](https://www.pexels.com/photo/a-close-up-shot-of-a-masseues-massaging-a-person-s-back-6629555/) |
-| `massage-salle.webp` | Galerie des massages | aiseleer | [36837604](https://www.pexels.com/photo/cozy-spa-room-interior-design-with-soft-lighting-36837604/) |
+| `massage-salle.webp` | Texte de la page Massages | aiseleer | [36837604](https://www.pexels.com/photo/cozy-spa-room-interior-design-with-soft-lighting-36837604/) |
 | `sauna.webp` | Spa, sauna | HUUM sauna heaters | [33517867](https://www.pexels.com/photo/modern-wooden-sauna-with-heater-and-stones-33517867/) |
 | `jacuzzi.webp` | Spa, jacuzzi | Pavel Danilyuk | [6667423](https://www.pexels.com/photo/brown-and-white-hot-tub-6667423/) |
 | `spa.webp` | Page Spa | Jill A. Patience | [14929512](https://www.pexels.com/photo/modern-wooden-interior-with-jacuzzi-14929512/) |
 
-Originaux dans `wp-content/plugins/elysea-core/seed/images/`. `visage.webp` a été recadrée. WordPress crée les autres tailles.
+Originaux dans `wp-content/plugins/elysea-core/seed/images/`. `visage.webp` a été recadrée. Les couleurs de neuf photos ont été rapprochées de la palette du site : visage, hydrafacial, peeling, laser, épilation, cire, massage, massage-salle et sauna. WordPress crée les autres tailles.
 
 ## À savoir
 

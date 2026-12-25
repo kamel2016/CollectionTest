@@ -8,29 +8,28 @@
 defined( 'ABSPATH' ) || exit;
 
 return array(
-	'menu'        => array( 'centre' => 'The centre', 'soins-visage' => 'Face', 'epilation' => 'Hair removal', 'spa-bien-etre' => 'Spa and wellness', 'services' => 'All treatments', 'medecine' => 'Aesthetic medicine' ),
+	'menu'        => array( 'centre' => 'The centre', 'contact' => 'Contact', 'soins-visage' => 'Face', 'epilation' => 'Hair removal', 'spa-bien-etre' => 'Spa and wellness', 'services' => 'All treatments', 'medecine' => 'Aesthetic medicine', 'guide' => 'Which treatment suits me?', 'bons' => 'Gift vouchers' ),
 	'home'        => array(
-		'hero'      => array( 'Reveal your beauty. Find your balance.', 'In Bastogne, L’Écrin des Ardennes brings beauty expertise, modern technology and wellness together in one place.', 'Explore treatments', 'Book an appointment' ),
-		'intro'     => array( 'The art of looking after you', array( 'You come in for a facial, hair removal or an hour in the sauna. You stay for the calm, the attention and the time we give you.', 'Every appointment starts with a conversation: your skin, your routine, what you hope for. We then recommend the right treatment, and we also tell you when it is better to wait.' ), 'Discover the centre' ),
-		'univers'   => array( 'Three worlds under one roof', array( 'Facial care', 'Hair removal', 'Spa and wellness' ) ),
-		'signature' => array( 'Our signature treatments' ),
-		'spa'       => array( 'Time out of time', 'Give yourself a moment of rest in a space designed for peace of mind.', 'Discover the spa' ),
+		'hero'      => array( 'A haven of calm in the heart of the Ardennes', 'Facials, laser hair removal, massage and spa in Bastogne. One address, and all the time you need.', 'See the treatments', 'Book an appointment' ),
+		'intro'     => array( 'We start by listening', array( 'Every appointment begins with a conversation: your skin, your routine, what you hope for. We then recommend the right treatment, and we also tell you when it is better to wait.' ), 'Discover the centre' ),
+		'signature' => array( 'Our main treatments' ),
+		'guide'     => array( 'What would you like?' ),
+		'spa'       => array( 'The warmth of wood, then hot water', 'The sauna, a cool shower, a rest and the hot tub. On your own, as a couple, or before a massage.', 'Discover the spa' ),
 		'expertise' => array(
 			'What you can expect from us',
 			array(
-				array( 'Personal guidance', 'We talk before every new treatment. We note your preferences and adjust the approach from one session to the next.' ),
 				array( 'Clear roles', 'Beauty treatments are carried out by a beautician. Procedures that count as medicine are reserved for a doctor.' ),
-				array( 'Technology, explained', 'Before any session with a device, we explain how it works, its limits and how many sessions to plan for.' ),
+				array( 'Honest limits', 'Before any session with a device, we explain how it works, what it cannot do and how many sessions to plan for.' ),
 				array( 'Strict hygiene', 'Fresh linen for each person, surfaces disinfected between appointments and single-use equipment whenever the treatment calls for it.' ),
 			),
 		),
 		'medical'   => array( 'Seeing a doctor', 'Some aesthetic procedures are medical acts. They begin with a consultation, during which the doctor assesses your request, informs you and answers your questions.' ),
-		'cta'       => array( 'Your moment of wellness starts here', 'Tuesday to Sunday, 9 am to 7 pm. Suggest a day and we will confirm the time.', 'Book an appointment', 'Contact us' ),
+		'cta'       => array( 'Your place is waiting', 'Tuesday to Sunday, 9 am to 7 pm. Choose a treatment, a day and a time: we confirm the appointment.' ),
 	),
 	'pages'       => array(
 		'accueil'         => array( 'title' => 'Home', 'slug' => 'home', 'seo_title' => 'Beauty centre and spa in Bastogne | L’Écrin des Ardennes', 'seo_desc' => 'Facials, laser hair removal, massage, sauna and hot tub in Bastogne, Belgium. Open Tuesday to Sunday, 9 am to 7 pm.' ),
 		'centre'          => array(
-			'title' => 'A jewel box in the heart of the Ardennes', 'slug' => 'our-centre',
+			'title' => 'A calm place, our full attention', 'slug' => 'our-centre',
 			'excerpt' => 'L’Écrin des Ardennes is a beauty centre and spa in Bastogne. Facials, hair removal, massage, sauna and hot tub, all in one place.',
 			'seo_title' => 'Our beauty centre in Bastogne | L’Écrin des Ardennes', 'seo_desc' => 'Meet L’Écrin des Ardennes, a beauty centre and spa in Bastogne: the team, the way we work and our hygiene commitments.',
 			'body' => <<<'T'
@@ -40,8 +39,8 @@ An écrin is a jewel box: it protects what matters. We chose the word because it
 
 ## What happens on a first visit
 
-1. You suggest a day and a time of day.
-2. We confirm the exact time by email or phone.
+1. You choose a treatment, a day and a free time.
+2. We confirm the appointment by email or phone.
 3. When you arrive, we talk about your skin, your routine and your expectations.
 4. We suggest a treatment, with its length and price, before we start.
 
@@ -71,7 +70,7 @@ T,
 
 ## Not sure which treatment to choose?
 
-Tell us what you would like to improve rather than the name of a treatment. We will point you in the right direction, and a first chat commits you to nothing. [Write to us](contact) or read the [frequently asked questions](faq).
+Tell us what you would like to improve rather than the name of a treatment. Answer [three questions](guide) to get a suggestion, [write to us](contact) or read the [frequently asked questions](faq).
 T,
 		),
 		'soins-visage'    => array(
@@ -162,7 +161,7 @@ The price we give you before the treatment is the price you pay. For laser hair 
 T,
 		),
 		'reservation'     => array(
-			'title' => 'Book an appointment', 'slug' => 'book', 'excerpt' => 'Choose a treatment, a day and a time of day. We confirm the exact time by email or phone.',
+			'title' => 'Book an appointment', 'slug' => 'book', 'excerpt' => 'Choose a treatment, a day and a free time. We confirm the appointment by email or phone.',
 			'seo_title' => 'Book an appointment in Bastogne | L’Écrin des Ardennes', 'seo_desc' => 'Request an appointment for a treatment, massage or the spa in Bastogne. Open Tuesday to Sunday, 9 am to 7 pm. No deposit.',
 			'body' => <<<'T'
 {rdv}
@@ -170,6 +169,26 @@ T,
 ## Changing or cancelling an appointment
 
 Let us know as soon as you can, ideally 24 hours ahead, so that someone else can use the slot. No deposit is required.
+T,
+		),
+		'guide'           => array(
+			'title' => 'Which treatment suits me?', 'slug' => 'which-treatment', 'excerpt' => 'Three questions to point you in the right direction. Your answers are not stored.',
+			'seo_title' => 'Which treatment to choose? Three questions to guide you', 'seo_desc' => 'Hydrafacial, peel, laser, waxing, massage or spa: answer three questions and get a treatment suggestion, without giving any personal data.',
+			'body' => <<<'T'
+{guide}
+T,
+		),
+		'bons'            => array(
+			'title' => 'Gift vouchers', 'slug' => 'gift-vouchers', 'excerpt' => 'Give an amount or a specific treatment. The voucher arrives by email, ready to print or forward.',
+			'seo_title' => 'Gift voucher for massage, facial or spa in Bastogne', 'seo_desc' => 'Give a massage, a facial or time at the spa in Bastogne. Request it online; the voucher is emailed to you once it is paid.',
+			'body' => <<<'T'
+## How it works
+
+1. You choose an amount or a treatment.
+2. We write to you to agree on payment. Nothing is charged online.
+3. Once payment is received, you get the voucher by email, with a code and an expiry date.
+
+{bon}
 T,
 		),
 		'contact'         => array(
@@ -193,13 +212,16 @@ T,
 Yes. Each treatment is prepared for you, and the spa welcomes a limited number of people. You can send a request online at any time; it becomes firm when we confirm the time.
 
 ? When are you open?
-The centre is open Tuesday to Sunday, from 9 am to 7 pm. It is closed on Mondays.
+Tuesday to Sunday, from 9 am to 7 pm. Monday is our closing day.
 
 ? Do I have to pay a deposit?
 No, we do not ask for a deposit at the moment. You pay at the centre.
 
 ? How do I cancel or move an appointment?
-Contact us as soon as you can, ideally 24 hours ahead, by replying to the confirmation email.
+Contact us as soon as you can, ideally 24 hours ahead. You also receive an email reminder the day before.
+
+? Can I give a gift voucher?
+Yes, for an amount or for a specific treatment. Send your request from the [Gift vouchers](bons) page: we agree on payment with you, then you receive the voucher by email.
 
 ## Beauty treatments
 
@@ -288,17 +310,19 @@ The data controller is the publisher of this site, identified in the [legal noti
 ## The data we receive
 
 - **Appointment request:** name, email, phone, treatment, preferred day and time, optional details.
+- **Gift voucher:** name, email, phone if you provide it, first name of the person receiving it, your message.
+- **Opening announcement:** email only.
 - **Contact form:** name, email, phone if you provide it, message.
 
 Please do not send any health information through these forms.
 
 ## Why we use it
 
-We use it only to answer your request and arrange your appointment. This rests on the steps you ask us to take before a contract (Article 6(1)(b) GDPR). We send no advertising and sell no data.
+We use it only to answer your request and arrange your appointment. This rests on the steps you ask us to take before a contract (Article 6(1)(b) GDPR). The opening announcement relies on your consent, which you can withdraw at any time by writing to us. The “Which treatment suits me?” questionnaire keeps no answers. We send no advertising and sell no data.
 
 ## How long we keep it
 
-Requests are deleted automatically twelve months after we receive them.
+Requests are deleted automatically twelve months after we receive them. A gift voucher is kept until it expires, and the announcement list until the centre opens; after that the same rule applies.
 
 ## Who can see it
 
@@ -332,6 +356,7 @@ T,
 	),
 	'prestations' => array(
 		'hydrafacial'   => array(
+			'sensation' => 'Cool, with light suction', 'suites' => 'Back to normal at once, slight redness possible', 'seances' => 'One, then every 4 to 6 weeks if you wish',
 			'title' => 'Hydrafacial treatment', 'slug' => 'hydrafacial-treatment', 'excerpt' => 'A three-step facial that cleanses, gently exfoliates and hydrates, without interrupting your day.',
 			'seo_title' => 'Hydrafacial in Bastogne: steps, length and price', 'seo_desc' => 'Hydrafacial in Bastogne: cleansing, gentle exfoliation and hydration in 45 to 60 minutes. Steps, precautions, prices and booking.',
 			'practitioner' => 'Carried out by a beautician', 'tarifs' => array( 'Signature treatment', 'Deluxe treatment, with targeted serum and mask', 'Course of 3 Signature treatments' ),
@@ -367,6 +392,7 @@ T,
 			),
 		),
 		'laser'         => array(
+			'sensation' => 'Like the snap of an elastic band, with cooling', 'suites' => 'Passing redness, no sun for 4 weeks', 'seances' => 'Often 6 to 8, spaced 4 to 8 weeks apart',
 			'title' => 'Laser hair removal', 'slug' => 'laser-hair-removal', 'excerpt' => 'Lasting hair reduction, area by area, after an assessment and a test on your skin.',
 			'seo_title' => 'Laser hair removal in Bastogne: sessions and prices', 'seo_desc' => 'Laser hair removal in Bastogne: how it works, number of sessions, precautions and prices by area. Free assessment and patch test.',
 			'practitioner' => 'Carried out by a trained beautician', 'tarifs' => array( 'Preliminary assessment and test', 'Upper lip', 'Underarms', 'Classic bikini', 'Full bikini', 'Half legs', 'Full legs', 'Back or chest' ),
@@ -401,6 +427,7 @@ T,
 			),
 		),
 		'massages'      => array(
+			'sensation' => 'Slow strokes, pressure to your liking', 'suites' => 'No after-effects, keep some quiet time', 'seances' => 'One, whenever you feel like it',
 			'title' => 'Relaxing massage', 'slug' => 'relaxing-massage', 'excerpt' => 'Hands, warm oil and silence. Alone or for two, from 30 to 90 minutes.',
 			'seo_title' => 'Relaxing massage in Bastogne: lengths and prices', 'seo_desc' => 'Relaxing massage in Bastogne, alone or for two, from 30 to 90 minutes. What to expect, tips, contraindications and prices.',
 			'practitioner' => 'Carried out by the centre’s team', 'tarifs' => array( 'Back, neck and shoulders', 'Relaxing body massage', 'Extended relaxing massage', 'Massage for two, price for both' ),
@@ -433,6 +460,7 @@ T,
 			),
 		),
 		'spa'           => array(
+			'sensation' => 'Dry heat, then water at 35 – 38 °C', 'suites' => 'Rest and drink water', 'seances' => 'One visit is enough',
 			'title' => 'Spa, sauna and hot tub', 'slug' => 'spa-sauna-hot-tub', 'excerpt' => 'The dry heat of the sauna, the bubbles of the hot tub and time to do nothing.',
 			'seo_title' => 'Sauna and hot tub in Bastogne: access and prices', 'seo_desc' => 'Sauna and hot tub in Bastogne, alone, for two or with a massage. How to use them, safety advice, lengths and prices.',
 			'practitioner' => 'By appointment', 'tarifs' => array( 'Sauna and hot tub access, per person', 'Extended access, per person', 'Access for two, price for both', 'Access and 60 min relaxing massage' ),
@@ -462,6 +490,7 @@ T,
 			),
 		),
 		'peeling'       => array(
+			'sensation' => 'Tingling for a few minutes', 'suites' => 'Tightness or light flaking for 2 to 4 days', 'seances' => 'Often 4, spaced 2 to 4 weeks apart',
 			'title' => 'Superficial peel', 'slug' => 'superficial-peel', 'excerpt' => 'Mild acids to smooth skin texture and revive a dull complexion, without going beyond the surface.',
 			'seo_title' => 'Facial peel in Bastogne: superficial peel and prices', 'seo_desc' => 'Superficial facial peel in Bastogne: principle, steps, possible after-effects, precautions and prices. A surface treatment, no needles.',
 			'practitioner' => 'Carried out by a beautician', 'tarifs' => array( 'Superficial peel', 'Superficial peel and soothing mask', 'Course of 4 superficial peels' ),
@@ -496,6 +525,7 @@ T,
 			),
 		),
 		'cire'          => array(
+			'sensation' => 'A brief sting on removal', 'suites' => 'Sensitive skin for 24 to 48 hours', 'seances' => 'Every 3 to 5 weeks',
 			'title' => 'Waxing', 'slug' => 'waxing', 'excerpt' => 'Smooth skin straight away, for three to five weeks, from eyebrows to full legs.',
 			'seo_title' => 'Waxing in Bastogne: areas and prices', 'seo_desc' => 'Waxing in Bastogne: eyebrows, underarms, bikini, legs, back. What to expect, tips against ingrown hairs and prices.',
 			'practitioner' => 'Carried out by a beautician', 'tarifs' => array( 'Eyebrows', 'Upper lip', 'Underarms', 'Classic bikini', 'Full bikini', 'Half legs', 'Full legs', 'Back or chest' ),

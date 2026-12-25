@@ -42,7 +42,8 @@ function elysea_schema_business(): array {
 	);
 	$hours   = array();
 	$days    = array( 1 => 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' );
-	foreach ( array_filter( (array) elysea_opt( 'hours' ) ) as $day => $slot ) {
+	// Avant l'ouverture, aucun horaire n'est annoncé aux moteurs de recherche.
+	foreach ( elysea_preopening() ? array() : array_filter( (array) elysea_opt( 'hours' ) ) as $day => $slot ) {
 		[ $open, $close ]            = explode( '-', $slot );
 		$hours[ $slot ]            ??= array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array(), 'opens' => $open, 'closes' => $close );
 		$hours[ $slot ]['dayOfWeek'][] = $days[ $day ];

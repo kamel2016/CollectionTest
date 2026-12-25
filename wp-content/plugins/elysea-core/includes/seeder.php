@@ -35,6 +35,9 @@ final class Elysea_Seeder {
 		}
 		foreach ( $this->langs as $lang ) {
 			$this->texts[ $lang ] = require ELYSEA_DIR . "seed/{$lang}.php";
+			if ( 'fr' === $lang ) {
+				array_walk_recursive( $this->texts[ $lang ], static fn( &$text ) => $text = elysea_french_spaces( $text ) );
+			}
 		}
 		// Avant toute création : les textes contiennent des liens vers les autres contenus.
 		$GLOBALS['wp_rewrite']->set_permalink_structure( '/%postname%/' );
@@ -177,15 +180,17 @@ final class Elysea_Seeder {
 						continue;
 					}
 					$text = $this->texts[ $lang ][ $group ][ $item['key'] ];
-					$body = 'accueil' === $item['key'] ? $this->home( $this->texts[ $lang ]['home'], $lang ) : $this->blocks( $text['body'] ?? '', $lang );
+					$body = 'accueil' === $item['key'] ? $this->home( $this->texts[ $lang ]['home'], $lang ) : $this->with_photos( $this->blocks( $text['body'] ?? '', $lang ), $item['photos'] ?? array() );
 					wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => $body ) ) );
 					if ( isset( $item['image'], $this->images[ $item['image'] ] ) ) {
 						set_post_thumbnail( $id, $this->images[ $item['image'] ] );
 					}
-					$meta = array_intersect_key( $text, array_flip( array( 'seo_title', 'seo_desc', 'infos', 'precautions', 'contre', 'practitioner', 'sources' ) ) );
+					$meta = array_intersect_key( $text, array_flip( array( 'seo_title', 'seo_desc', 'infos', 'precautions', 'contre', 'practitioner', 'sources', 'sensation', 'suites', 'seances' ) ) );
 					if ( 'prestations' === $group ) {
 						$meta['medical']  = empty( $item['medical'] ) ? '' : 1;
 						$meta['featured'] = empty( $item['featured'] ) ? '' : 1;
+						$meta['guide']    = $item['guide'] ?? '';
+						$meta['autonome'] = empty( $item['autonome'] ) ? '' : 1;
 						$meta['gallery']  = implode( ',', array_filter( array_map( fn( $key ) => $this->images[ $key ] ?? 0, $item['gallery'] ?? array() ) ) );
 						$meta['tarifs']   = array();
 						foreach ( $item['tarifs'] ?? array() as $i => [ $minutes, $price ] ) {
@@ -202,12 +207,18 @@ final class Elysea_Seeder {
 		}
 	}
 
+	/** Adresse avec sa langue. Au premier remplissage, Polylang ne l'ajoute pas encore de lui-même. */
+	private function link( string $key, string $lang ): string {
+		$url = (string) get_permalink( $this->ids[ $lang ][ $key ] );
+		return function_exists( 'PLL' ) && PLL() && count( $this->langs ) > 1 ? PLL()->links_model->switch_language_in_link( $url, PLL()->model->get_language( $lang ) ) : $url;
+	}
+
 	private function inline( string $text, string $lang ): string {
 		$text = esc_html( $text );
 		$text = preg_replace( '/\*\*(.+?)\*\*/', '<strong>$1</strong>', $text );
 		return preg_replace_callback(
 			'/\[([^\]]+)\]\(([^)]+)\)/',
-			fn( $m ) => '<a href="' . esc_url( isset( $this->ids[ $lang ][ $m[2] ] ) ? get_permalink( $this->ids[ $lang ][ $m[2] ] ) : $m[2] ) . '">' . $m[1] . '</a>',
+			fn( $m ) => '<a href="' . esc_url( isset( $this->ids[ $lang ][ $m[2] ] ) ? $this->link( $m[2], $lang ) : $m[2] ) . '">' . $m[1] . '</a>',
 			$text
 		);
 	}
@@ -219,7 +230,7 @@ final class Elysea_Seeder {
 			$lines = array_map( 'trim', explode( "\n", trim( $chunk ) ) );
 			$first = $lines[0];
 			if ( str_starts_with( $first, '{' ) ) {
-				$out .= '<!-- wp:elysea/' . trim( $first, '{}' ) . " /-->\n\n";
+				$out .= '<!-- wp:elysea/' . substr( $first, 1, -1 ) . " /-->\n\n";
 			} elseif ( preg_match( '/^(#{2,3}) (.+)$/', $first, $m ) ) {
 				$level = strlen( $m[1] );
 				$out  .= '<!-- wp:heading' . ( 3 === $level ? ' {"level":3}' : '' ) . " -->\n<h$level class=\"wp-block-heading\">" . $this->inline( $m[2], $lang ) . "</h$level>\n<!-- /wp:heading -->\n\n";
@@ -304,7 +315,7 @@ final class Elysea_Seeder {
 
 	private function home( array $t, string $lang ): string {
 		$this->lang = $lang;
-		$url   = fn( $key ) => (string) get_permalink( $this->ids[ $lang ][ $key ] );
+		$url   = fn( $key ) => $this->link( $key, $lang );
 		$block = static fn( $name, $att = array() ) => "<!-- wp:elysea/$name " . ( $att ? wp_json_encode( $att, JSON_UNESCAPED_UNICODE ) . ' ' : '' ) . "/-->\n";
 
 		$out = $this->cover(
@@ -320,24 +331,27 @@ final class Elysea_Seeder {
 		}
 		$intro .= $this->buttons( array( array( $t['intro'][2], $url( 'centre' ), true ) ) );
 		$out   .= $this->section( $this->columns( array( $intro, $this->image( 'accueil', 'has-ecrin' ) ), '', 'center' ) );
-
-		$universes = array();
-		foreach ( array( array( 'visage', 'soins-visage', 'visage' ), array( 'epilation', 'epilation', 'epilation' ), array( 'spa,massage', 'spa-bien-etre', 'sauna' ) ) as $i => [ $category, $page, $image ] ) {
-			$universes[] = $this->image( $image ) . $this->heading( $t['univers'][1][ $i ], 3, $url( $page ) ) . $block( 'liens', array( 'category' => $category ) );
-		}
-		$out .= $this->section( $this->heading( $t['univers'][0] ) . $this->columns( $universes, 'univers' ) );
-
-		$out .= $this->section( $this->heading( $t['signature'][0] ) . $block( 'prestations', array( 'featured' => true, 'limit' => 6 ) ), 'signature' );
-
-		$out .= $this->cover( 'spa', 'immersif', $this->heading( $t['spa'][0] ) . $this->paragraph( $t['spa'][1], $lang ) . $this->buttons( array( array( $t['spa'][2], $url( 'spa-bien-etre' ), true ) ), true ) );
+		$out   .= $this->section( $block( 'signatures', array( 'heading' => $t['signature'][0] ) ) . $this->buttons( array( array( $t['hero'][2], $url( 'services' ), true ) ) ) . $block( 'guide', array( 'compact' => true, 'heading' => $t['guide'][0] ) ), 'phares' );
+		$out   .= $this->cover( 'spa', 'immersif', $this->heading( $t['spa'][0] ) . $this->paragraph( $t['spa'][1], $lang ) . $this->buttons( array( array( $t['spa'][2], $url( 'spa-bien-etre' ), true ) ), true ) );
 
 		$points = array_map( fn( $point ) => $this->heading( $point[0], 3 ) . $this->paragraph( $point[1], $lang ), $t['expertise'][1] );
-		$out   .= $this->section( $this->heading( $t['expertise'][0] ) . $this->columns( array_slice( $points, 0, 2 ) ) . $this->columns( array_slice( $points, 2, 2 ) ), 'relief' );
+		$out   .= $this->section( $this->heading( $t['expertise'][0] ) . $this->columns( $points ), 'relief' );
+		$out   .= $block( 'medical', array( 'heading' => $t['medical'][0], 'text' => $t['medical'][1], 'align' => 'full' ) );
+		$out   .= $block( 'avis', array( 'align' => 'full' ) );
+		return $out . $block( 'appel', array( 'heading' => $t['cta'][0], 'text' => $t['cta'][1], 'align' => 'full' ) );
+	}
 
-		$out .= $block( 'medical', array( 'heading' => $t['medical'][0], 'text' => $t['medical'][1], 'align' => 'full' ) );
-		$out .= $block( 'avis', array( 'align' => 'full' ) );
-
-		return $out . $this->section( $this->heading( $t['cta'][0] ) . $this->paragraph( $t['cta'][1], $lang ) . $this->buttons( array( array( $t['cta'][2], $url( 'reservation' ), false ), array( $t['cta'][3], $url( 'contact' ), true ) ) ), 'cta' );
+	/** Place des photos dans un texte, avant le énième intertitre. */
+	private function with_photos( string $body, array $photos ): string {
+		$parts = preg_split( '/(?=<!-- wp:heading -->)/', $body );
+		foreach ( $photos as $rank => $key ) {
+			// La première partie est vide lorsque le texte commence par un intertitre.
+			$at = '' === trim( $parts[0] ) ? $rank : $rank - 1;
+			if ( isset( $parts[ $at ] ) ) {
+				$parts[ $at ] = $this->image( $key ) . "\n" . $parts[ $at ];
+			}
+		}
+		return implode( '', $parts );
 	}
 
 	private function configure(): void {
@@ -357,7 +371,7 @@ final class Elysea_Seeder {
 				$settings[ $name ] = elysea_opt( $name );
 			}
 		}
-		foreach ( array( 'booking' => 'reservation', 'contact' => 'contact', 'prices' => 'tarifs', 'services' => 'services' ) as $name => $key ) {
+		foreach ( array( 'booking' => 'reservation', 'contact' => 'contact', 'prices' => 'tarifs', 'services' => 'services', 'guide' => 'guide', 'vouchers' => 'bons' ) as $name => $key ) {
 			if ( empty( $settings[ 'page_' . $name ] ) ) {
 				$settings[ 'page_' . $name ] = $fr[ $key ];
 			}

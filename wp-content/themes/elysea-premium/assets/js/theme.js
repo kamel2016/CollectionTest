@@ -1,7 +1,7 @@
 (() => {
 	const toggle = document.querySelector('.menu-toggle');
 	const panel = document.getElementById('menu');
-	const wide = window.matchMedia('(min-width: 1100px)');
+	const wide = window.matchMedia('(min-width: 80em)');
 
 	const setMenu = (open) => {
 		toggle.setAttribute('aria-expanded', String(open));

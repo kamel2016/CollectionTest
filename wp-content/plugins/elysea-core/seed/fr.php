@@ -8,29 +8,28 @@
 defined( 'ABSPATH' ) || exit;
 
 return array(
-	'menu'        => array( 'centre' => 'Le centre', 'soins-visage' => 'Visage', 'epilation' => 'Épilation', 'spa-bien-etre' => 'Spa et bien-être', 'services' => 'Toutes les prestations', 'medecine' => 'Médecine esthétique' ),
+	'menu'        => array( 'centre' => 'Le centre', 'soins-visage' => 'Visage', 'epilation' => 'Épilation', 'spa-bien-etre' => 'Spa et bien-être', 'services' => 'Toutes les prestations', 'medecine' => 'Médecine esthétique', 'guide' => 'Quel soin pour moi ?', 'bons' => 'Bons cadeaux' ),
 	'home'        => array(
-		'hero'      => array( 'Révélez votre beauté. Retrouvez votre équilibre.', 'À Bastogne, L’Écrin des Ardennes réunit expertise esthétique, technologies modernes et bien-être dans un même lieu.', 'Découvrir nos soins', 'Prendre rendez-vous' ),
-		'intro'     => array( 'L’art de prendre soin de vous', array( 'On pousse la porte pour un soin du visage, une épilation ou une heure de sauna. On reste pour le calme, l’écoute et le temps qu’on vous accorde.', 'Chaque rendez-vous commence par une conversation : votre peau, vos habitudes, ce que vous attendez. Nous vous conseillons ensuite le soin adapté, et nous vous le disons aussi quand il vaut mieux attendre.' ), 'Découvrir le centre' ),
-		'univers'   => array( 'Trois univers sous un même toit', array( 'Beauté du visage', 'Épilation', 'Spa et bien-être' ) ),
-		'signature' => array( 'Nos soins signature' ),
-		'spa'       => array( 'Une parenthèse hors du temps', 'Accordez-vous un moment de détente dans un espace pensé pour votre sérénité.', 'Découvrir le spa' ),
+		'hero'      => array( 'Un écrin de calme au cœur de l’Ardenne', 'Soins du visage, épilation laser, massages et spa à Bastogne. Une seule adresse, et tout le temps qu’il vous faut.', 'Voir les soins', 'Prendre rendez-vous' ),
+		'intro'     => array( 'On commence par vous écouter', array( 'Chaque rendez-vous débute par une conversation : votre peau, vos habitudes, ce que vous attendez. Nous vous conseillons ensuite le soin adapté, et nous vous le disons aussi quand il vaut mieux attendre.' ), 'Découvrir le centre' ),
+		'signature' => array( 'Nos soins phares' ),
+		'guide'     => array( 'De quoi avez-vous envie ?' ),
+		'spa'       => array( 'La chaleur du bois, puis l’eau chaude', 'Le sauna, une douche fraîche, un temps de repos et le jacuzzi. Seul, à deux, ou avant un massage.', 'Découvrir le spa' ),
 		'expertise' => array(
 			'Ce que vous pouvez attendre de nous',
 			array(
-				array( 'Un accompagnement personnel', 'Un premier échange précède chaque nouveau soin. Nous notons vos préférences et adaptons le protocole au fil des séances.' ),
 				array( 'Des rôles clairs', 'Les soins esthétiques sont réalisés par une esthéticienne. Les actes qui relèvent de la médecine sont réservés à un médecin.' ),
-				array( 'Des technologies expliquées', 'Avant une séance avec appareil, nous vous expliquons son principe, ses limites et le nombre de séances à prévoir.' ),
+				array( 'Des limites annoncées', 'Avant une séance avec appareil, nous expliquons son principe, ce qu’il ne fait pas et le nombre de séances à prévoir.' ),
 				array( 'Une hygiène rigoureuse', 'Linge propre pour chaque personne, surfaces désinfectées entre deux rendez-vous et matériel à usage unique dès que le soin le demande.' ),
 			),
 		),
 		'medical'   => array( 'Consultation avec un médecin', 'Certains actes esthétiques sont des actes médicaux. Ils commencent par une consultation, au cours de laquelle le médecin évalue votre demande, vous informe et répond à vos questions.' ),
-		'cta'       => array( 'Votre moment de bien-être commence ici', 'Du mardi au dimanche, de 9h à 19h. Proposez-nous un jour, nous vous confirmons l’horaire.', 'Prendre rendez-vous', 'Nous contacter' ),
+		'cta'       => array( 'Votre place vous attend', 'Du mardi au dimanche, de 9h à 19h. Choisissez un soin, un jour et une heure : nous vous confirmons le rendez-vous.' ),
 	),
 	'pages'       => array(
 		'accueil'         => array( 'title' => 'Accueil', 'slug' => 'accueil', 'seo_title' => 'Centre esthétique et spa à Bastogne | L’Écrin des Ardennes', 'seo_desc' => 'Soins du visage, épilation laser, massages, sauna et jacuzzi à Bastogne. L’Écrin des Ardennes vous accueille du mardi au dimanche, de 9h à 19h.' ),
 		'centre'          => array(
-			'title' => 'Un écrin au cœur de l’Ardenne', 'slug' => 'notre-centre',
+			'title' => 'Un lieu calme, une attention entière', 'slug' => 'notre-centre',
 			'excerpt' => 'L’Écrin des Ardennes est un centre esthétique et un spa situé à Bastogne. Vous y trouvez au même endroit les soins du visage, l’épilation, les massages et un espace sauna et jacuzzi.',
 			'seo_title' => 'Notre centre esthétique à Bastogne | L’Écrin des Ardennes', 'seo_desc' => 'Découvrez L’Écrin des Ardennes : un centre esthétique et spa à Bastogne, son équipe, sa façon de travailler et ses engagements d’hygiène.',
 			'body' => <<<'T'
@@ -40,8 +39,8 @@ Un écrin protège ce qui a de la valeur. Nous avons choisi ce mot parce qu’il
 
 ## Comment se passe une première visite
 
-1. Vous nous proposez un jour et un moment de la journée.
-2. Nous vous confirmons l’horaire par e-mail ou par téléphone.
+1. Vous choisissez un soin, un jour et une heure libre.
+2. Nous vous confirmons le rendez-vous par e-mail ou par téléphone.
 3. À votre arrivée, nous prenons le temps de parler de votre peau, de vos habitudes et de vos attentes.
 4. Nous vous proposons un soin, avec sa durée et son prix, avant de commencer.
 
@@ -71,7 +70,7 @@ T,
 
 ## Vous hésitez entre plusieurs soins ?
 
-Dites-nous ce que vous aimeriez améliorer plutôt que le nom d’un soin. Nous vous orienterons, et le premier échange ne vous engage à rien. [Écrivez-nous](contact) ou consultez les [questions fréquentes](faq).
+Dites-nous ce que vous aimeriez améliorer plutôt que le nom d’un soin. Répondez à [trois questions](guide) pour recevoir un conseil, [écrivez-nous](contact) ou consultez les [questions fréquentes](faq).
 T,
 		),
 		'soins-visage'    => array(
@@ -162,7 +161,7 @@ Le prix annoncé avant le soin est celui que vous payez. Pour l’épilation las
 T,
 		),
 		'reservation'     => array(
-			'title' => 'Prendre rendez-vous', 'slug' => 'reservation', 'excerpt' => 'Choisissez un soin, un jour et un moment de la journée. Nous vous confirmons l’horaire exact par e-mail ou par téléphone.',
+			'title' => 'Prendre rendez-vous', 'slug' => 'reservation', 'excerpt' => 'Choisissez un soin, un jour et une heure libre. Nous vous confirmons le rendez-vous par e-mail ou par téléphone.',
 			'seo_title' => 'Prendre rendez-vous à Bastogne | L’Écrin des Ardennes', 'seo_desc' => 'Demandez un rendez-vous pour un soin, un massage ou le spa à Bastogne. Ouvert du mardi au dimanche, de 9h à 19h. Sans acompte.',
 			'body' => <<<'T'
 {rdv}
@@ -170,6 +169,26 @@ T,
 ## Changer ou annuler un rendez-vous
 
 Prévenez-nous dès que possible, idéalement 24 heures à l’avance : le créneau pourra profiter à quelqu’un d’autre. Aucun acompte n’est demandé.
+T,
+		),
+		'guide'           => array(
+			'title' => 'Quel soin pour moi ?', 'slug' => 'quel-soin-pour-moi', 'excerpt' => 'Trois questions pour vous orienter. Vos réponses ne sont pas enregistrées.',
+			'seo_title' => 'Quel soin choisir ? Trois questions pour vous orienter', 'seo_desc' => 'Hydrafacial, peeling, laser, cire, massage ou spa : répondez à trois questions et recevez un conseil de soin, sans donner aucune donnée personnelle.',
+			'body' => <<<'T'
+{guide}
+T,
+		),
+		'bons'            => array(
+			'title' => 'Bons cadeaux', 'slug' => 'bons-cadeaux', 'excerpt' => 'Offrez un montant ou un soin précis. Le bon arrive par e-mail, prêt à imprimer ou à transférer.',
+			'seo_title' => 'Bon cadeau massage, soin ou spa à Bastogne', 'seo_desc' => 'Offrez un massage, un soin du visage ou un moment au spa à Bastogne. Demande en ligne, bon cadeau envoyé par e-mail après règlement.',
+			'body' => <<<'T'
+## Comment ça marche
+
+1. Vous choisissez un montant ou un soin.
+2. Nous vous écrivons pour convenir du règlement. Rien n’est débité en ligne.
+3. Une fois le règlement reçu, vous recevez le bon par e-mail, avec un code et sa date d’échéance.
+
+{bon}
 T,
 		),
 		'contact'         => array(
@@ -193,13 +212,16 @@ T,
 Oui. Chaque soin est préparé pour vous, et le spa accueille un nombre limité de personnes. Vous pouvez envoyer une demande en ligne à tout moment ; elle devient ferme quand nous confirmons l’horaire.
 
 ? Quels sont les jours d’ouverture ?
-Le centre est ouvert du mardi au dimanche, de 9h à 19h. Il est fermé le lundi.
+Du mardi au dimanche, de 9h à 19h. Le lundi est jour de fermeture.
 
 ? Faut-il payer un acompte ?
 Non, aucun acompte n’est demandé pour le moment. Vous réglez sur place.
 
 ? Comment annuler ou déplacer un rendez-vous ?
-Contactez-nous dès que possible, idéalement 24 heures à l’avance, en répondant à l’e-mail de confirmation.
+Contactez-nous dès que possible, idéalement 24 heures à l’avance. Vous recevez aussi un rappel par e-mail la veille.
+
+? Peut-on offrir un bon cadeau ?
+Oui, pour un montant ou pour un soin précis. Faites votre demande sur la page [Bons cadeaux](bons) : nous convenons du règlement avec vous, puis vous recevez le bon par e-mail.
 
 ## Soins esthétiques
 
@@ -287,18 +309,20 @@ Le responsable du traitement est l’éditeur du site, dont l’identité figure
 
 ## Les données que nous recevons
 
-- **Demande de rendez-vous :** nom, e-mail, téléphone, soin, jour et moment souhaités, précisions éventuelles.
+- **Demande de rendez-vous :** nom, e-mail, téléphone, soin, jour et heure souhaités, précisions éventuelles.
+- **Bon cadeau :** nom, e-mail, téléphone si vous l’indiquez, prénom de la personne qui le reçoit, votre mot.
+- **Annonce de l’ouverture :** e-mail uniquement.
 - **Formulaire de contact :** nom, e-mail, téléphone si vous l’indiquez, message.
 
 Nous vous demandons de ne transmettre aucune information de santé par ces formulaires.
 
 ## Pourquoi nous les utilisons
 
-Nous les utilisons uniquement pour répondre à votre demande et organiser votre rendez-vous. Cela repose sur les démarches que vous nous demandez avant un contrat (article 6.1.b du RGPD). Nous n’envoyons pas de publicité et nous ne vendons aucune donnée.
+Nous les utilisons uniquement pour répondre à votre demande et organiser votre rendez-vous. Cela repose sur les démarches que vous nous demandez avant un contrat (article 6.1.b du RGPD). L’annonce de l’ouverture repose sur votre accord, que vous pouvez retirer à tout moment en nous écrivant. Le questionnaire « Quel soin pour moi ? » ne conserve aucune réponse. Nous n’envoyons pas de publicité et nous ne vendons aucune donnée.
 
 ## Combien de temps nous les gardons
 
-Les demandes sont supprimées automatiquement douze mois après leur réception.
+Les demandes sont supprimées automatiquement douze mois après leur réception. Un bon cadeau est gardé jusqu’à son échéance, et la liste d’annonce jusqu’à l’ouverture du centre, puis elle suit la même règle.
 
 ## Qui y a accès
 
@@ -332,6 +356,7 @@ T,
 	),
 	'prestations' => array(
 		'hydrafacial'   => array(
+			'sensation' => 'Frais, avec une légère aspiration', 'suites' => 'Reprise immédiate, rougeurs légères possibles', 'seances' => 'Une seule, puis toutes les 4 à 6 semaines si vous le souhaitez',
 			'title' => 'Hydrafacial', 'slug' => 'hydrafacial', 'excerpt' => 'Un soin du visage en trois temps qui nettoie, exfolie en douceur et hydrate, sans interrompre votre journée.',
 			'seo_title' => 'Hydrafacial à Bastogne : déroulement, durée et tarif', 'seo_desc' => 'Hydrafacial à Bastogne : nettoyage, exfoliation douce et hydratation en 45 à 60 minutes. Déroulement, précautions, tarifs et rendez-vous.',
 			'practitioner' => 'Réalisé par une esthéticienne', 'tarifs' => array( 'Soin Signature', 'Soin Deluxe, avec sérum ciblé et masque', 'Cure de 3 soins Signature' ),
@@ -367,6 +392,7 @@ T,
 			),
 		),
 		'laser'         => array(
+			'sensation' => 'Petit claquement d’élastique, peau refroidie', 'suites' => 'Rougeur passagère, pas de soleil pendant 4 semaines', 'seances' => 'Souvent 6 à 8, espacées de 4 à 8 semaines',
 			'title' => 'Épilation laser', 'slug' => 'epilation-laser', 'excerpt' => 'Une réduction durable de la pilosité, zone par zone, après un bilan et un essai sur votre peau.',
 			'seo_title' => 'Épilation laser à Bastogne : séances, tarifs, conseils', 'seo_desc' => 'Épilation laser à Bastogne : fonctionnement, nombre de séances, précautions et tarifs par zone. Bilan et test préalables offerts.',
 			'practitioner' => 'Réalisée par une esthéticienne formée', 'tarifs' => array( 'Bilan et test préalables', 'Lèvre supérieure', 'Aisselles', 'Maillot classique', 'Maillot intégral', 'Demi-jambes', 'Jambes complètes', 'Dos ou torse' ),
@@ -401,6 +427,7 @@ T,
 			),
 		),
 		'massages'      => array(
+			'sensation' => 'Gestes lents, pression à votre goût', 'suites' => 'Aucune suite, gardez un moment calme', 'seances' => 'Une seule, quand vous en avez envie',
 			'title' => 'Massages relaxants', 'slug' => 'massages', 'excerpt' => 'Des mains, de l’huile tiède et du silence. Seul ou à deux, de 30 à 90 minutes.',
 			'seo_title' => 'Massage relaxant à Bastogne : durées et tarifs', 'seo_desc' => 'Massage relaxant à Bastogne, seul ou en duo, de 30 à 90 minutes. Déroulement, conseils, contre-indications et tarifs.',
 			'practitioner' => 'Réalisés par l’équipe du centre', 'tarifs' => array( 'Dos, nuque et épaules', 'Massage relaxant du corps', 'Massage relaxant prolongé', 'Massage en duo, prix pour deux' ),
@@ -433,6 +460,7 @@ T,
 			),
 		),
 		'spa'           => array(
+			'sensation' => 'Chaleur sèche, puis eau à 35 – 38 °C', 'suites' => 'Repos et eau à boire', 'seances' => 'Une seule suffit',
 			'title' => 'Spa, sauna et jacuzzi', 'slug' => 'spa-sauna-jacuzzi', 'excerpt' => 'La chaleur sèche du sauna, les remous du jacuzzi et le temps de ne rien faire.',
 			'seo_title' => 'Sauna et jacuzzi à Bastogne : accès, durées, tarifs', 'seo_desc' => 'Sauna et jacuzzi à Bastogne, seul, en duo ou avec un massage. Déroulement, consignes de sécurité, durées et tarifs.',
 			'practitioner' => 'Sur rendez-vous', 'tarifs' => array( 'Accès sauna et jacuzzi, par personne', 'Accès prolongé, par personne', 'Accès en duo, prix pour deux', 'Accès et massage relaxant de 60 min' ),
@@ -462,6 +490,7 @@ T,
 			),
 		),
 		'peeling'       => array(
+			'sensation' => 'Picotement pendant quelques minutes', 'suites' => 'Tiraillements ou petites peaux pendant 2 à 4 jours', 'seances' => 'Souvent 4, espacées de 2 à 4 semaines',
 			'title' => 'Peeling superficiel', 'slug' => 'peeling', 'excerpt' => 'Des acides doux pour lisser le grain de peau et raviver un teint terne, sans aller au-delà de la surface.',
 			'seo_title' => 'Peeling du visage à Bastogne : soin superficiel, tarifs', 'seo_desc' => 'Peeling superficiel du visage à Bastogne : principe, déroulement, suites possibles, précautions et tarifs. Soin de surface, sans aiguille.',
 			'practitioner' => 'Réalisé par une esthéticienne', 'tarifs' => array( 'Peeling superficiel', 'Peeling superficiel et masque apaisant', 'Cure de 4 peelings superficiels' ),
@@ -496,6 +525,7 @@ T,
 			),
 		),
 		'cire'          => array(
+			'sensation' => 'Pincement bref au retrait', 'suites' => 'Peau sensible pendant 24 à 48 heures', 'seances' => 'Toutes les 3 à 5 semaines',
 			'title' => 'Épilation à la cire', 'slug' => 'epilation-cire', 'excerpt' => 'Une peau nette tout de suite, pour trois à cinq semaines, du sourcil aux jambes complètes.',
 			'seo_title' => 'Épilation à la cire à Bastogne : zones et tarifs', 'seo_desc' => 'Épilation à la cire à Bastogne : sourcils, aisselles, maillot, jambes, dos. Déroulement, conseils contre les poils incarnés et tarifs.',
 			'practitioner' => 'Réalisée par une esthéticienne', 'tarifs' => array( 'Sourcils', 'Lèvre supérieure', 'Aisselles', 'Maillot classique', 'Maillot intégral', 'Demi-jambes', 'Jambes complètes', 'Dos ou torse' ),

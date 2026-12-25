@@ -8,29 +8,28 @@
 defined( 'ABSPATH' ) || exit;
 
 return array(
-	'menu'        => array( 'centre' => 'Het centrum', 'soins-visage' => 'Gezicht', 'epilation' => 'Ontharing', 'spa-bien-etre' => 'Spa en wellness', 'services' => 'Alle behandelingen', 'medecine' => 'Esthetische geneeskunde' ),
+	'menu'        => array( 'centre' => 'Het centrum', 'contact' => 'Contact', 'soins-visage' => 'Gezicht', 'epilation' => 'Ontharing', 'spa-bien-etre' => 'Spa en wellness', 'services' => 'Alle behandelingen', 'medecine' => 'Esthetische geneeskunde', 'guide' => 'Welke behandeling past bij mij?', 'bons' => 'Cadeaubonnen' ),
 	'home'        => array(
-		'hero'      => array( 'Onthul uw schoonheid. Hervind uw evenwicht.', 'In Bastenaken brengt L’Écrin des Ardennes schoonheidsexpertise, moderne technologie en wellness samen op één plek.', 'Ontdek onze behandelingen', 'Afspraak maken' ),
-		'intro'     => array( 'De kunst om voor u te zorgen', array( 'U komt binnen voor een gelaatsverzorging, een ontharing of een uurtje sauna. U blijft voor de rust, het luisterend oor en de tijd die we voor u nemen.', 'Elke afspraak begint met een gesprek: uw huid, uw gewoonten, wat u verwacht. Daarna raden we de passende behandeling aan, en we zeggen het ook wanneer u beter even wacht.' ), 'Ontdek het centrum' ),
-		'univers'   => array( 'Drie werelden onder één dak', array( 'Gelaatsverzorging', 'Ontharing', 'Spa en wellness' ) ),
-		'signature' => array( 'Onze signatuurbehandelingen' ),
-		'spa'       => array( 'Even buiten de tijd', 'Gun uzelf een moment van ontspanning in een ruimte die is ingericht voor uw gemoedsrust.', 'Ontdek de spa' ),
+		'hero'      => array( 'Een plek van rust in het hart van de Ardennen', 'Gelaatsverzorging, laserontharing, massages en spa in Bastenaken. Eén adres, en alle tijd die u nodig hebt.', 'Bekijk de behandelingen', 'Afspraak maken' ),
+		'intro'     => array( 'We beginnen met luisteren', array( 'Elke afspraak begint met een gesprek: uw huid, uw gewoonten, wat u verwacht. Daarna raden we de passende behandeling aan, en we zeggen het ook wanneer u beter even wacht.' ), 'Ontdek het centrum' ),
+		'signature' => array( 'Onze belangrijkste behandelingen' ),
+		'guide'     => array( 'Waar hebt u zin in?' ),
+		'spa'       => array( 'De warmte van hout, daarna warm water', 'De sauna, een frisse douche, even rusten en de jacuzzi. Alleen, met twee of voor een massage.', 'Ontdek de spa' ),
 		'expertise' => array(
 			'Wat u van ons mag verwachten',
 			array(
-				array( 'Persoonlijke begeleiding', 'Voor elke nieuwe behandeling is er eerst een gesprek. We noteren uw voorkeuren en passen de aanpak per sessie aan.' ),
 				array( 'Duidelijke rollen', 'Schoonheidsbehandelingen gebeuren door een schoonheidsspecialiste. Medische handelingen zijn voorbehouden aan een arts.' ),
-				array( 'Technologie met uitleg', 'Voor een sessie met een toestel leggen we uit hoe het werkt, wat de grenzen zijn en hoeveel sessies u mag verwachten.' ),
+				array( 'Eerlijk over de grenzen', 'Voor een sessie met een toestel leggen we uit hoe het werkt, wat het niet kan en hoeveel sessies u mag verwachten.' ),
 				array( 'Strikte hygiëne', 'Schoon linnen voor iedereen, ontsmette oppervlakken tussen twee afspraken en wegwerpmateriaal wanneer de behandeling dat vraagt.' ),
 			),
 		),
 		'medical'   => array( 'Raadpleging bij een arts', 'Sommige esthetische ingrepen zijn medische handelingen. Ze beginnen met een raadpleging, waarin de arts uw vraag beoordeelt, u informeert en uw vragen beantwoordt.' ),
-		'cta'       => array( 'Uw wellnessmoment begint hier', 'Van dinsdag tot zondag, van 9 tot 19 uur. Stel een dag voor, wij bevestigen het uur.', 'Afspraak maken', 'Contact opnemen' ),
+		'cta'       => array( 'Uw plaats wacht op u', 'Van dinsdag tot zondag, van 9 tot 19 uur. Kies een behandeling, een dag en een uur: wij bevestigen de afspraak.' ),
 	),
 	'pages'       => array(
 		'accueil'         => array( 'title' => 'Startpagina', 'slug' => 'startpagina', 'seo_title' => 'Schoonheidscentrum en spa in Bastenaken | L’Écrin des Ardennes', 'seo_desc' => 'Gelaatsverzorging, laserontharing, massage, sauna en jacuzzi in Bastenaken (Bastogne). Open van dinsdag tot zondag, van 9 tot 19 uur.' ),
 		'centre'          => array(
-			'title' => 'Een juwelenkistje in het hart van de Ardennen', 'slug' => 'ons-centrum',
+			'title' => 'Een rustige plek, onze volle aandacht', 'slug' => 'ons-centrum',
 			'excerpt' => 'L’Écrin des Ardennes is een schoonheidscentrum met spa in Bastenaken. Gelaatsverzorging, ontharing, massage, sauna en jacuzzi, alles op één plek.',
 			'seo_title' => 'Ons schoonheidscentrum in Bastenaken | L’Écrin des Ardennes', 'seo_desc' => 'Maak kennis met L’Écrin des Ardennes, schoonheidscentrum en spa in Bastenaken: het team, onze werkwijze en onze hygiëneregels.',
 			'body' => <<<'T'
@@ -40,8 +39,8 @@ Een écrin is een juwelenkistje: het beschermt wat waardevol is. We kozen dat wo
 
 ## Hoe verloopt een eerste bezoek?
 
-1. U stelt een dag en een moment van de dag voor.
-2. We bevestigen het exacte uur per e-mail of telefoon.
+1. U kiest een behandeling, een dag en een vrij uur.
+2. We bevestigen de afspraak per e-mail of telefoon.
 3. Bij aankomst praten we over uw huid, uw gewoonten en uw verwachtingen.
 4. We stellen een behandeling voor, met duur en prijs, voordat we beginnen.
 
@@ -71,7 +70,7 @@ T,
 
 ## Twijfelt u tussen verschillende behandelingen?
 
-Vertel ons wat u wilt verbeteren in plaats van de naam van een behandeling. We wijzen u de weg, en een eerste gesprek verplicht u tot niets. [Schrijf ons](contact) of lees de [veelgestelde vragen](faq).
+Vertel ons wat u wilt verbeteren in plaats van de naam van een behandeling. Beantwoord [drie vragen](guide) voor een voorstel, [schrijf ons](contact) of lees de [veelgestelde vragen](faq).
 T,
 		),
 		'soins-visage'    => array(
@@ -162,7 +161,7 @@ De prijs die we voor de behandeling meedelen, is de prijs die u betaalt. Voor la
 T,
 		),
 		'reservation'     => array(
-			'title' => 'Afspraak maken', 'slug' => 'afspraak-maken', 'excerpt' => 'Kies een behandeling, een dag en een moment van de dag. We bevestigen het exacte uur per e-mail of telefoon.',
+			'title' => 'Afspraak maken', 'slug' => 'afspraak-maken', 'excerpt' => 'Kies een behandeling, een dag en een vrij uur. We bevestigen de afspraak per e-mail of telefoon.',
 			'seo_title' => 'Afspraak maken in Bastenaken | L’Écrin des Ardennes', 'seo_desc' => 'Vraag een afspraak aan voor een behandeling, massage of de spa in Bastenaken. Open van dinsdag tot zondag, 9 tot 19 uur. Geen voorschot.',
 			'body' => <<<'T'
 {rdv}
@@ -170,6 +169,26 @@ T,
 ## Een afspraak wijzigen of annuleren
 
 Laat het ons zo snel mogelijk weten, liefst 24 uur vooraf, zodat iemand anders het moment kan gebruiken. We vragen geen voorschot.
+T,
+		),
+		'guide'           => array(
+			'title' => 'Welke behandeling past bij mij?', 'slug' => 'welke-behandeling', 'excerpt' => 'Drie vragen om u op weg te helpen. Uw antwoorden worden niet bewaard.',
+			'seo_title' => 'Welke behandeling kiest u? Drie vragen op weg', 'seo_desc' => 'Hydrafacial, peeling, laser, hars, massage of spa: beantwoord drie vragen en krijg een voorstel, zonder persoonlijke gegevens te geven.',
+			'body' => <<<'T'
+{guide}
+T,
+		),
+		'bons'            => array(
+			'title' => 'Cadeaubonnen', 'slug' => 'cadeaubonnen', 'excerpt' => 'Geef een bedrag of een bepaalde behandeling. De bon komt per e-mail, klaar om af te drukken of door te sturen.',
+			'seo_title' => 'Cadeaubon voor massage, gelaat of spa in Bastenaken', 'seo_desc' => 'Geef een massage, een gelaatsverzorging of een moment in de spa in Bastenaken. Online aanvragen, bon per e-mail na betaling.',
+			'body' => <<<'T'
+## Hoe werkt het?
+
+1. U kiest een bedrag of een behandeling.
+2. We schrijven u om de betaling af te spreken. Er wordt online niets aangerekend.
+3. Na ontvangst van de betaling krijgt u de bon per e-mail, met een code en een vervaldatum.
+
+{bon}
 T,
 		),
 		'contact'         => array(
@@ -193,13 +212,16 @@ T,
 Ja. Elke behandeling wordt voor u voorbereid en de spa ontvangt een beperkt aantal personen. U kunt op elk moment online een aanvraag sturen; ze is definitief zodra we het uur bevestigen.
 
 ? Wanneer is het centrum open?
-Het centrum is open van dinsdag tot zondag, van 9 tot 19 uur. Op maandag is het gesloten.
+Van dinsdag tot zondag, van 9 tot 19 uur. Maandag is onze sluitingsdag.
 
 ? Moet ik een voorschot betalen?
 Nee, voorlopig vragen we geen voorschot. U betaalt ter plaatse.
 
 ? Hoe annuleer of verplaats ik een afspraak?
-Neem zo snel mogelijk contact op, liefst 24 uur vooraf, door de bevestigingsmail te beantwoorden.
+Neem zo snel mogelijk contact op, liefst 24 uur vooraf. U krijgt de dag ervoor ook een herinnering per e-mail.
+
+? Kan ik een cadeaubon geven?
+Ja, voor een bedrag of voor een bepaalde behandeling. Doe uw aanvraag op de pagina [Cadeaubonnen](bons): we spreken de betaling met u af, daarna krijgt u de bon per e-mail.
 
 ## Schoonheidsbehandelingen
 
@@ -287,18 +309,20 @@ De verwerkingsverantwoordelijke is de uitgever van de site, vermeld in de [wette
 
 ## Welke gegevens ontvangen we?
 
-- **Aanvraag voor een afspraak:** naam, e-mail, telefoon, behandeling, gewenste dag en moment, eventuele opmerkingen.
+- **Aanvraag voor een afspraak:** naam, e-mail, telefoon, behandeling, gewenste dag en uur, eventuele opmerkingen.
+- **Cadeaubon:** naam, e-mail, telefoon als u die opgeeft, voornaam van de persoon die hem krijgt, uw boodschap.
+- **Aankondiging van de opening:** alleen e-mail.
 - **Contactformulier:** naam, e-mail, telefoon als u die opgeeft, bericht.
 
 Stuur ons via deze formulieren geen gezondheidsinformatie.
 
 ## Waarom gebruiken we ze?
 
-Alleen om uw vraag te beantwoorden en uw afspraak te regelen. Dat steunt op de stappen die u ons vraagt te zetten voor een overeenkomst (artikel 6.1.b AVG). We sturen geen reclame en verkopen geen gegevens.
+Alleen om uw vraag te beantwoorden en uw afspraak te regelen. Dat steunt op de stappen die u ons vraagt te zetten voor een overeenkomst (artikel 6.1.b AVG). De aankondiging van de opening steunt op uw toestemming, die u altijd kunt intrekken door ons te schrijven. De vragenlijst “Welke behandeling past bij mij?” bewaart geen antwoorden. We sturen geen reclame en verkopen geen gegevens.
 
 ## Hoelang bewaren we ze?
 
-Aanvragen worden twaalf maanden na ontvangst automatisch verwijderd.
+Aanvragen worden twaalf maanden na ontvangst automatisch verwijderd. Een cadeaubon bewaren we tot de vervaldatum, en de aankondigingslijst tot het centrum opent; daarna geldt dezelfde regel.
 
 ## Wie heeft toegang?
 
@@ -332,6 +356,7 @@ T,
 	),
 	'prestations' => array(
 		'hydrafacial'   => array(
+			'sensation' => 'Fris, met een lichte zuiging', 'suites' => 'Meteen weer aan de slag, lichte roodheid mogelijk', 'seances' => 'Eén, daarna om de 4 tot 6 weken als u dat wilt',
 			'title' => 'Hydrafacial gelaatsverzorging', 'slug' => 'hydrafacial-gelaatsverzorging', 'excerpt' => 'Een gelaatsverzorging in drie stappen die reinigt, zacht exfolieert en hydrateert, zonder uw dag te onderbreken.',
 			'seo_title' => 'Hydrafacial in Bastenaken: verloop, duur en prijs', 'seo_desc' => 'Hydrafacial in Bastenaken: reiniging, zachte exfoliatie en hydratatie in 45 tot 60 minuten. Verloop, voorzorgen, prijzen en afspraak.',
 			'practitioner' => 'Door een schoonheidsspecialiste', 'tarifs' => array( 'Signature-behandeling', 'Deluxe-behandeling, met gericht serum en masker', 'Kuur van 3 Signature-behandelingen' ),
@@ -367,6 +392,7 @@ T,
 			),
 		),
 		'laser'         => array(
+			'sensation' => 'Als een tikje van een elastiekje, met koeling', 'suites' => 'Tijdelijke roodheid, geen zon gedurende 4 weken', 'seances' => 'Vaak 6 tot 8, met 4 tot 8 weken ertussen',
 			'title' => 'Laserontharing', 'slug' => 'laserontharing', 'excerpt' => 'Een langdurige vermindering van de haargroei, zone per zone, na een evaluatie en een test op uw huid.',
 			'seo_title' => 'Laserontharing in Bastenaken: sessies en prijzen', 'seo_desc' => 'Laserontharing in Bastenaken: werking, aantal sessies, voorzorgen en prijzen per zone. Gratis evaluatie en test vooraf.',
 			'practitioner' => 'Door een opgeleide schoonheidsspecialiste', 'tarifs' => array( 'Evaluatie en test vooraf', 'Bovenlip', 'Oksels', 'Klassieke bikinilijn', 'Volledige bikinilijn', 'Onderbenen', 'Volledige benen', 'Rug of borst' ),
@@ -401,6 +427,7 @@ T,
 			),
 		),
 		'massages'      => array(
+			'sensation' => 'Trage bewegingen, druk naar wens', 'suites' => 'Geen nawerking, hou wat rust', 'seances' => 'Eén, wanneer u er zin in hebt',
 			'title' => 'Ontspannende massage', 'slug' => 'ontspannende-massage', 'excerpt' => 'Handen, warme olie en stilte. Alleen of met twee, van 30 tot 90 minuten.',
 			'seo_title' => 'Ontspannende massage in Bastenaken: duur en prijzen', 'seo_desc' => 'Ontspannende massage in Bastenaken, alleen of met twee, van 30 tot 90 minuten. Verloop, tips, tegenindicaties en prijzen.',
 			'practitioner' => 'Door het team van het centrum', 'tarifs' => array( 'Rug, nek en schouders', 'Ontspannende lichaamsmassage', 'Verlengde ontspannende massage', 'Duomassage, prijs voor twee' ),
@@ -433,6 +460,7 @@ T,
 			),
 		),
 		'spa'           => array(
+			'sensation' => 'Droge warmte, daarna water van 35 – 38 °C', 'suites' => 'Rusten en water drinken', 'seances' => 'Eén bezoek volstaat',
 			'title' => 'Spa, sauna en jacuzzi', 'slug' => 'spa-sauna-en-jacuzzi', 'excerpt' => 'De droge warmte van de sauna, de bubbels van de jacuzzi en tijd om niets te doen.',
 			'seo_title' => 'Sauna en jacuzzi in Bastenaken: toegang en prijzen', 'seo_desc' => 'Sauna en jacuzzi in Bastenaken, alleen, met twee of met massage. Verloop, veiligheidsregels, duur en prijzen.',
 			'practitioner' => 'Op afspraak', 'tarifs' => array( 'Toegang sauna en jacuzzi, per persoon', 'Verlengde toegang, per persoon', 'Duotoegang, prijs voor twee', 'Toegang en ontspannende massage van 60 min' ),
@@ -462,6 +490,7 @@ T,
 			),
 		),
 		'peeling'       => array(
+			'sensation' => 'Tintelingen gedurende enkele minuten', 'suites' => 'Trekkerig gevoel of schilfers gedurende 2 tot 4 dagen', 'seances' => 'Vaak 4, met 2 tot 4 weken ertussen',
 			'title' => 'Oppervlakkige peeling', 'slug' => 'oppervlakkige-peeling', 'excerpt' => 'Milde zuren om de huidtextuur te verfijnen en een doffe teint op te frissen, zonder verder te gaan dan het oppervlak.',
 			'seo_title' => 'Gezichtspeeling in Bastenaken: verloop en prijzen', 'seo_desc' => 'Oppervlakkige gezichtspeeling in Bastenaken: principe, verloop, mogelijke nawerking, voorzorgen en prijzen. Zonder naalden.',
 			'practitioner' => 'Door een schoonheidsspecialiste', 'tarifs' => array( 'Oppervlakkige peeling', 'Oppervlakkige peeling en kalmerend masker', 'Kuur van 4 oppervlakkige peelings' ),
@@ -496,6 +525,7 @@ T,
 			),
 		),
 		'cire'          => array(
+			'sensation' => 'Kort prikje bij het verwijderen', 'suites' => 'Gevoelige huid gedurende 24 tot 48 uur', 'seances' => 'Om de 3 tot 5 weken',
 			'title' => 'Harsontharing', 'slug' => 'harsontharing', 'excerpt' => 'Meteen een gladde huid, voor drie tot vijf weken, van wenkbrauwen tot volledige benen.',
 			'seo_title' => 'Harsontharing in Bastenaken: zones en prijzen', 'seo_desc' => 'Harsontharing in Bastenaken: wenkbrauwen, oksels, bikinilijn, benen, rug. Verloop, tips tegen ingegroeide haren en prijzen.',
 			'practitioner' => 'Door een schoonheidsspecialiste', 'tarifs' => array( 'Wenkbrauwen', 'Bovenlip', 'Oksels', 'Klassieke bikinilijn', 'Volledige bikinilijn', 'Onderbenen', 'Volledige benen', 'Rug of borst' ),

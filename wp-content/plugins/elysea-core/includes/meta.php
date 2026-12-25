@@ -21,6 +21,12 @@ function elysea_meta_fields( string $post_type ): array {
 				'featured'     => array( 'Mettre en avant dans les soins signature', 'checkbox', '' ),
 				'practitioner' => array( 'Réalisé par', 'text', 'Par exemple : Esthéticienne' ),
 				'tarifs'       => array( 'Formules, durées et tarifs', 'tarifs', 'Durées et prix sont recopiés dans les autres langues lorsque le nombre de lignes est identique. Prix vide : « Sur demande ».' ),
+				'sensation'    => array( 'En bref : sensation pendant le soin', 'text', 'Quelques mots. Par exemple : Frais, légère aspiration' ),
+				'suites'       => array( 'En bref : après le soin', 'text', 'Par exemple : Reprise immédiate' ),
+				'seances'      => array( 'En bref : nombre de séances', 'text', 'Par exemple : 6 à 8, toutes les 4 à 8 semaines' ),
+				'parallel'     => array( 'Rendez-vous possibles en même temps pour ce soin', 'number', 'Vide : 1. Par exemple 2 si vous avez deux cabines de massage.' ),
+				'autonome'     => array( 'Le client est autonome (aucun professionnel mobilisé)', 'checkbox', 'Par exemple pour l’accès au spa.' ),
+				'guide'        => array( 'Mots-clés pour « Quel soin pour moi ? »', 'text', 'Parmi : eclat, grain, poils, detente, vite, dure, moment. Vide : soin jamais proposé.' ),
 				'infos'        => array( 'Informations pratiques', 'lines', 'Une information par ligne.' ),
 				'precautions'  => array( 'Précautions avant et après', 'lines', 'Une par ligne.' ),
 				'contre'       => array( 'Contre-indications', 'lines', 'Une par ligne. À faire valider avant publication.' ),
@@ -144,6 +150,8 @@ function elysea_meta_box( WP_Post $post ): void {
 /** Nettoie une valeur selon son type de champ. */
 function elysea_sanitize_meta( string $type, $value ) {
 	switch ( $type ) {
+		case 'number':
+			return $value ? absint( $value ) : '';
 		case 'checkbox':
 			return empty( $value ) ? '' : 1;
 		case 'url':
@@ -215,7 +223,7 @@ function elysea_sync_prices( int $post_id ): void {
 		if ( (int) $other_id === $post_id ) {
 			continue;
 		}
-		foreach ( array( 'medical', 'featured', 'gallery' ) as $key ) {
+		foreach ( array( 'medical', 'featured', 'gallery', 'parallel', 'autonome', 'guide' ) as $key ) {
 			update_post_meta( $other_id, '_elysea_' . $key, elysea_meta( $post_id, $key ) );
 		}
 		$other = elysea_meta( $other_id, 'tarifs' );

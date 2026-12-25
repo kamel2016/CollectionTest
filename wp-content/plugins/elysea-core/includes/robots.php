@@ -38,6 +38,7 @@ function elysea_llms(): string {
 	);
 	$clean = static fn( $text ) => trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES ) ) );
 	$out   = '# ' . elysea_opt( 'name' ) . "\n\n> Centre esthétique et spa à " . elysea_opt( 'city' ) . " (Belgique). Soins du visage, épilation, massages, sauna et jacuzzi.\n\n";
+	$out .= elysea_preopening() ? elysea_opening_text() . ". Horaires prévus :\n\n" : '';
 	foreach ( elysea_hours_rows() as [ $days, $slot ] ) {
 		$out .= "- $days : $slot\n";
 	}

@@ -17,6 +17,9 @@ function elysea_seo_id(): int {
 
 function elysea_seo_title(): string {
 	$id = elysea_seo_id();
+	if ( elysea_preopening() && elysea_is_booking_page( $id ) ) {
+		return elysea_booking_label() . ' | ' . elysea_opt( 'name' );
+	}
 	return $id ? (string) elysea_meta( $id, 'seo_title' ) : '';
 }
 
@@ -24,6 +27,9 @@ function elysea_seo_description(): string {
 	$id = elysea_seo_id();
 	if ( ! $id ) {
 		return '';
+	}
+	if ( elysea_preopening() && ( is_front_page() || elysea_is_booking_page( $id ) ) ) {
+		return elysea_opening_text() . '. ' . __( 'Soins du visage, épilation laser, massages, sauna et jacuzzi. Laissez votre e-mail pour être prévenu.', 'elysea-core' );
 	}
 	$text = (string) elysea_meta( $id, 'seo_desc' );
 	if ( ! $text && has_excerpt( $id ) ) {
@@ -89,7 +95,7 @@ add_action(
 add_filter(
 	'wp_robots',
 	static function ( $robots ) {
-		if ( isset( $_GET['envoye'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		if ( isset( $_GET['envoye'] ) || ! empty( $_GET['envie'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			$robots['noindex'] = true;
 		}
 		return $robots;

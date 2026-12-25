@@ -7,6 +7,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/** Espace insécable avant ? ! : ; et » : ces signes ne passent jamais seuls à la ligne. */
+function elysea_french_spaces( string $text ): string {
+	return (string) preg_replace( '/(?<=\S) (?=[?!:;»])/u', "\u{00A0}", $text );
+}
+foreach ( array( 'elysea-core', 'elysea-premium' ) as $elysea_domain ) {
+	add_filter( 'gettext_' . $elysea_domain, static fn( $text ) => str_starts_with( determine_locale(), 'fr' ) ? elysea_french_spaces( $text ) : $text );
+}
+
 /** Code de la langue courante. */
 function elysea_lang(): string {
 	return function_exists( 'pll_current_language' ) && pll_current_language() ? pll_current_language() : 'fr';
@@ -28,6 +36,9 @@ function elysea_page_url( string $name ): string {
 
 /** Lien « Prendre rendez-vous », avec prestation présélectionnée si possible. */
 function elysea_booking_url( int $post_id = 0 ): string {
+	if ( elysea_preopening() ) {
+		return elysea_page_url( 'booking' );
+	}
 	$own = $post_id ? (string) elysea_meta( $post_id, 'booking_url' ) : '';
 	if ( $own ) {
 		return $own;
@@ -70,17 +81,37 @@ function elysea_summary( int $post_id ): string {
 	}
 	$rows   = elysea_rows( $post_id, 'tarifs' );
 	$prices = array_filter( array_column( $rows, 'price' ), static fn( $price ) => is_numeric( $price ) && $price > 0 );
-	$times  = array_filter( array_column( $rows, 'min' ) );
 	$parts  = array();
 	if ( $prices ) {
 		/* translators: %s: prix */
 		$parts[] = sprintf( count( $rows ) > 1 ? __( 'À partir de %s', 'elysea-core' ) : '%s', elysea_price( min( $prices ) ) );
 	}
-	if ( $times ) {
-		$range   = min( $times ) === max( $times ) ? elysea_duration( min( $times ) ) : min( $times ) . ' – ' . elysea_duration( max( $times ) );
-		$parts[] = $range;
+	$parts[] = elysea_length( $post_id );
+	return implode( ', ', array_filter( $parts ) );
+}
+
+/** Durée la plus courte à la plus longue : « 45 – 60 min ». */
+function elysea_length( int $post_id ): string {
+	$times = array_filter( array_column( elysea_rows( $post_id, 'tarifs' ), 'min' ) );
+	if ( ! $times ) {
+		return '';
 	}
-	return implode( ', ', $parts );
+	return min( $times ) === max( $times ) ? elysea_duration( min( $times ) ) : min( $times ) . ' – ' . elysea_duration( max( $times ) );
+}
+
+/** L'essentiel d'un soin en quatre lignes ; une ligne vide n'est pas affichée. */
+function elysea_overview( int $post_id ): string {
+	$lines = array(
+		__( 'Durée', 'elysea-core' )       => elysea_length( $post_id ),
+		__( 'Sensation', 'elysea-core' )   => elysea_meta( $post_id, 'sensation' ),
+		__( 'Après le soin', 'elysea-core' ) => elysea_meta( $post_id, 'suites' ),
+		__( 'Séances', 'elysea-core' )     => elysea_meta( $post_id, 'seances' ),
+	);
+	$html  = '';
+	foreach ( array_filter( $lines ) as $label => $value ) {
+		$html .= '<div><dt>' . esc_html( $label ) . '</dt><dd>' . esc_html( $value ) . '</dd></div>';
+	}
+	return $html && ! elysea_is_medical( $post_id ) ? '<dl class="apercu">' . $html . '</dl>' : '';
 }
 
 /** Prestations publiées dans la langue courante. */

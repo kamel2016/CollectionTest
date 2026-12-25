@@ -1,16 +1,12 @@
 <?php
 /**
- * Title: Soins signature
+ * Title: Soins phares
  * Slug: elysea-premium/soins-signature
  * Categories: elysea
- * Description: Cartes des prestations mises en avant, tenues à jour automatiquement.
+ * Description: Prestations mises en avant, puis liste des autres soins, tenues à jour automatiquement.
  */
 
 ?>
 <!-- wp:group {"align":"full","className":"home-section"} -->
-<div class="wp-block-group alignfull home-section"><!-- wp:heading -->
-<h2 class="wp-block-heading">Nos soins signature</h2>
-<!-- /wp:heading -->
-
-<!-- wp:elysea/prestations {"featured":true,"limit":6} /--></div>
+<div class="wp-block-group alignfull home-section"><!-- wp:elysea/signatures {"heading":"Nos soins phares"} /--></div>
 <!-- /wp:group -->

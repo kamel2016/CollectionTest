@@ -44,10 +44,13 @@ En local : `docker compose up -d`, puis http://localhost:8080. Ce fichier n'a pa
 
 ```sh
 npm install && npx playwright install chromium
-npm test          # parcours : réservation, contact, menus, langues
-npm run audit     # 24 pages, 6 largeurs, accessibilité axe
+npm test          # parcours : inscription ou réservation, bons, contact, menus, langues
+npm run audit     # 27 pages, 6 largeurs, accessibilité axe, zoom 400 %, texte agrandi
 npm run liens     # liens internes, titres, JSON-LD, images
+wp eval-file tests/logique.php   # créneaux, bons cadeaux, rappels, guide
 ```
+
+`npm test` s'adapte au mode du site. Pour tester la réservation, décochez « Ouverture prochaine » dans Réglages › Centre esthétique.
 
 `SITE_URL` change l'adresse testée. `npm test` envoie de vraies demandes : ne le lancez pas sur le site en ligne. Le formulaire accepte 6 envois par heure et par adresse IP.
 
